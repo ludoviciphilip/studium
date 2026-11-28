@@ -19,6 +19,20 @@ if (tauri?.opener) {
   document.documentElement.classList.add("desktop");
 }
 iniciarVerificacaoAutomatica();
+
+// Service worker (modo offline) só no webapp. No app desktop ele atrapalhava:
+// guardava a interface e os dados da versão anterior e continuava servindo a
+// cópia velha depois de uma atualização. Lá ele é desligado e o cache, limpo.
+if (tauri) {
+  navigator.serviceWorker?.getRegistrations().then(async (regs) => {
+    if (!regs.length) return;
+    await Promise.all(regs.map((r) => r.unregister()));
+    if ("caches" in window) for (const k of await caches.keys()) await caches.delete(k);
+    location.reload();
+  });
+} else {
+  import("virtual:pwa-register").then(({ registerSW }) => registerSW({ immediate: true }));
+}
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <App />

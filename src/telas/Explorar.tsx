@@ -1,6 +1,6 @@
 import { memo, useDeferredValue, useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { buscar, rotuloEdicao, type Filtros, type Indice } from "../dados/catalogo";
+import { buscar, edicaoPadrao, rotuloEdicao, type Filtros, type Indice } from "../dados/catalogo";
 import { progressoObra, useEstanteMapa, useFeitos } from "../dados/hooks";
 import { Capa } from "../componentes/Capa";
 import { Icone } from "../componentes/Icone";
@@ -136,7 +136,7 @@ export const ListaObras = memo(function ListaObras({ ind, obras }: { ind: Indice
     <div className="lista-obras">
       {obras.map((o) => {
         const na = estante.get(o.k);
-        const e = ind.edicao.get(na?.s ?? o.eds[0])!;
+        const e = ind.edicao.get(na?.s ?? edicaoPadrao(ind, o))!;
         const p = progressoObra(ind, o.k, estante, feitos);
         return (
           <Link key={o.k} to={`/curso/${e.s}`} className="obra">

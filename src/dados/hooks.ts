@@ -1,6 +1,6 @@
 import { useLiveQuery } from "dexie-react-hooks";
 import { db, hoje, type NaEstante, type Progresso, type TrilhaSeguida } from "./db";
-import { totalDoProgresso, type Indice } from "./catalogo";
+import { edicaoPadrao, totalDoProgresso, type Indice } from "./catalogo";
 import type { Trilha } from "./tipos";
 
 export const useEstante = () => useLiveQuery(() => db.estante.toArray(), [], [] as NaEstante[]);
@@ -50,7 +50,7 @@ export function progressoObra(
   const obra = ind.obra.get(k);
   if (!obra) return { frac: 0, slug: undefined as string | undefined, concluido: false, feitos: 0, total: 0 };
   const na = estante.get(k);
-  const slug = na?.s ?? obra.eds[0];
+  const slug = na?.s ?? edicaoPadrao(ind, obra);
   const e = ind.edicao.get(slug);
   const total = e ? totalDoProgresso(e) : 0;
   const f = feitos.get(slug) ?? 0;

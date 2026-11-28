@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useLiveQuery } from "dexie-react-hooks";
-import { itensDoProgresso, rotuloEdicao, useCurso, type Indice } from "../dados/catalogo";
+import { itensDoProgresso, maisRecente, rotuloEdicao, useCurso, type Indice } from "../dados/catalogo";
 import { alternarFavorito, colocarNaEstante, db, marcarFeito, salvarNota, type NaEstante } from "../dados/db";
 import { useFavoritosEdicao, useNotasEdicao, useProgressoEdicao, useTrechosEdicao, useTrilhasSeguidas } from "../dados/hooks";
 import { Capa, corDep } from "../componentes/Capa";
@@ -37,6 +37,8 @@ function CursoInner({ ind }: { ind: Indice }) {
   if (!e) return <Erro msg={`Não encontrei a edição “${slug}” no catálogo.`} />;
   const obra = ind.obra.get(e.o)!;
   const outras = obra.eds.map((s) => ind.edicao.get(s)!).filter(Boolean);
+  const recente = maisRecente(ind, obra);
+  const volume = (x: typeof e) => Object.values(x.c).reduce((a, b) => a + b, 0);
 
   const trocarEdicao = async (s: string) => {
     if (na) await db.estante.update(e.o, { s });
@@ -63,7 +65,7 @@ function CursoInner({ ind }: { ind: Indice }) {
               <select value={slug} onChange={(ev) => trocarEdicao(ev.target.value)}>
                 {outras.map((o, i) => (
                   <option key={o.s} value={o.s}>
-                    {rotuloEdicao(o) || o.s} {o.c.videos ? `· ${o.c.videos} vídeos` : ""}{i === 0 ? " · recomendada" : ""}{o.t !== e.t ? ` · ${o.t}` : ""}
+                    {rotuloEdicao(o) || o.s} · {o.c.videos ? `${o.c.videos} vídeos, ` : ""}{volume(o)} itens{i === 0 ? " · mais completa" : ""}{o.s === recente ? " · mais recente" : ""}{o.t !== e.t ? ` · ${o.t}` : ""}
                   </option>
                 ))}
               </select>

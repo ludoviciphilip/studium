@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { apagarTudo, db, exportar, importar } from "../dados/db";
-import { useCatalogo } from "../dados/catalogo";
+import { definirPreferenciaEdicao, preferenciaEdicao, useCatalogo, type PreferenciaEdicao } from "../dados/catalogo";
 import { aplicarTema, temaAtual, type Tema } from "../tema";
 import { Icone } from "../componentes/Icone";
 import { autoVerificar, definirAutoVerificar, ehDesktop, instalar, PAGINA_RELEASES, useAtualizacao, verificar, versaoApp } from "../desktop";
@@ -9,6 +9,7 @@ import { autoVerificar, definirAutoVerificar, ehDesktop, instalar, PAGINA_RELEAS
 
 export function Ajustes() {
   const [tema, setTema] = useState<Tema>(temaAtual());
+  const [edicao, setEdicao] = useState<PreferenciaEdicao>(preferenciaEdicao());
   const [msg, setMsg] = useState("");
   const arq = useRef<HTMLInputElement>(null);
   const { dado: ind } = useCatalogo();
@@ -51,6 +52,19 @@ export function Ajustes() {
             </button>
           ))}
         </div>
+      </section>
+
+      <section className="painel">
+        <h2>Edição dos cursos</h2>
+        <p className="mudo">Muitas disciplinas foram publicadas mais de uma vez. Qual abrir quando o curso ainda não está na sua estante?</p>
+        <div className="segmentado">
+          {(["completa", "recente"] as PreferenciaEdicao[]).map((p) => (
+            <button key={p} className={edicao === p ? "ativo" : ""} onClick={() => { setEdicao(p); definirPreferenciaEdicao(p); }}>
+              {p === "completa" ? "A mais completa" : "A mais recente"}
+            </button>
+          ))}
+        </div>
+        <p className="mudo pequeno">A mais completa prefere a que tem vídeos e mais material. Dá para trocar a edição de cada curso na página dele; os cursos que já estão na sua estante continuam na edição escolhida.</p>
       </section>
 
       <section className="painel">

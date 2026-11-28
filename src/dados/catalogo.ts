@@ -169,6 +169,30 @@ export function buscar(ind: Indice, consulta: string, filtros: Filtros, limite =
 const SEM: Record<string, string> = {
   Fall: "2º sem.", Spring: "1º sem.", Summer: "verão", "January IAP": "IAP", IAP: "IAP",
 };
+// Edição padrão de cada disciplina: a "mais completa" vem primeiro em obra.eds
+// (ordem do pipeline); quem preferir pode trocar, em Ajustes, para a mais recente.
+export type PreferenciaEdicao = "completa" | "recente";
+const ORDEM_SEM: Record<string, number> = { january: 0, iap: 0, spring: 1, summer: 2, fall: 3 };
+export const preferenciaEdicao = (): PreferenciaEdicao =>
+  localStorage.getItem("edicaoPadrao") === "recente" ? "recente" : "completa";
+export const definirPreferenciaEdicao = (p: PreferenciaEdicao) => localStorage.setItem("edicaoPadrao", p);
+
+export function maisRecente(ind: Indice, obra: Obra): string {
+  let melhor = obra.eds[0];
+  let nota = -1;
+  for (const s of obra.eds) {
+    const e = ind.edicao.get(s);
+    if (!e) continue;
+    const n = (e.a ?? 0) * 10 + (ORDEM_SEM[(e.sem || "").toLowerCase()] ?? 1);
+    if (n > nota) { nota = n; melhor = s; }
+  }
+  return melhor;
+}
+
+/** A edição que o app abre quando a disciplina não está na sua estante. */
+export const edicaoPadrao = (ind: Indice, obra: Obra): string =>
+  preferenciaEdicao() === "recente" ? maisRecente(ind, obra) : obra.eds[0];
+
 export const rotuloEdicao = (e: Edicao) =>
   [e.sc ? "Scholar" : null, e.a ? `${e.a}` : null, e.sem ? SEM[e.sem] ?? e.sem : null]
     .filter(Boolean)

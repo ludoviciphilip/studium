@@ -1,5 +1,10 @@
 # Novidades
 
+## 0.1.6
+
+- Edição mais completa por padrão: quando uma disciplina tem várias edições, o Studium abre a que tem vídeos e mais material, e não mais simplesmente a mais nova. Exemplo: o 8.02 abria a edição de 2019, que está vazia, e agora abre a de 2007, com 181 itens. Em Ajustes dá para voltar a preferir a mais recente, e na página de cada curso o seletor mostra quantos itens cada edição tem.
+- App desktop: as trilhas e o catálogo novos agora aparecem. O cache do modo offline do webapp também rodava dentro do app e continuava mostrando a versão anterior depois de cada atualização. No app ele foi desligado e o cache antigo é apagado ao abrir.
+
 ## 0.1.5
 
 - Trilhas novas: Engenharia da Computação, Ciência Política e Direito e Instituições.

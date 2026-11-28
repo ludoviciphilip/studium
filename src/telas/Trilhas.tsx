@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { buscar, rotuloEdicao, useTrilhas, type Indice } from "../dados/catalogo";
+import { buscar, edicaoPadrao, rotuloEdicao, useTrilhas, type Indice } from "../dados/catalogo";
 import { colocarNaEstante, db } from "../dados/db";
 import { progressoObra, progressoTrilha, trilhaPropria, useEstanteMapa, useFeitos, useTrilhasSeguidas } from "../dados/hooks";
 import { Capa } from "../componentes/Capa";
@@ -90,7 +90,7 @@ function TrilhaInner({ ind }: { ind: Indice }) {
       if (passo.opcional || estante.has(passo.obra)) continue;
       const o = ind.obra.get(passo.obra);
       if (!o) continue;
-      await colocarNaEstante(passo.obra, o.eds[0], primeiro ? "estudando" : "quero");
+      await colocarNaEstante(passo.obra, edicaoPadrao(ind, o), primeiro ? "estudando" : "quero");
       primeiro = false;
     }
   };

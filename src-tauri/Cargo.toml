@@ -1,6 +1,6 @@
 [package]
 name = "studium"
-version = "0.1.5"
+version = "0.1.6"
 description = "Studium — sua universidade aberta: biblioteca pessoal para os cursos abertos do MIT OpenCourseWare"
 edition = "2021"
 license = "MIT"

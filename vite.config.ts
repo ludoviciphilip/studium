@@ -9,6 +9,8 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: "autoUpdate",
+      // registrado à mão em main.tsx: só no navegador, nunca no app desktop
+      injectRegister: null,
       includeAssets: ["icone.svg", "og.png", "sitemap.xml"],
       manifest: {
         name: "Studium — sua universidade aberta",

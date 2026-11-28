@@ -467,13 +467,21 @@ def edicao(c: dict, cont: dict) -> dict | None:
     }
 
 
-def nota_edicao(e: dict) -> tuple:
-    """Quanto maior, mais indicada para estudar sozinho."""
+def volume(e: dict) -> int:
+    """Quantos itens de estudo a edição tem de fato (aulas, leituras, exercícios…)."""
     c = e.get("c") or {}
-    tem_video = c.get("videos", 0) >= 5 or "Lecture Videos" in e["f"]
-    material = sum(1 for f in e["f"] if f in ("Problem Sets", "Problem Set Solutions", "Exams", "Exam Solutions", "Lecture Notes"))
+    return sum(v for k, v in c.items() if k != "videos") + c.get("videos", 0)
+
+
+def nota_edicao(e: dict, maior_volume: int = 0) -> tuple:
+    """Quanto maior, mais indicada para estudar sozinho: com vídeo, Scholar, a mais
+    completa (conta o material que existe mesmo, não as etiquetas do OCW — a de
+    2019 do 8.02 tem etiquetas mas veio vazia) e, entre as completas, a mais nova."""
+    c = e.get("c") or {}
+    tem_video = c.get("videos", 0) >= 5
+    completa = volume(e) >= 0.8 * maior_volume
     sem = SEMESTRE_ORDEM.get((e.get("sem") or "").lower(), 1)
-    return (tem_video, e["sc"], material >= 3, e.get("a") or 0, sem)
+    return (tem_video, e["sc"], completa, e.get("a") or 0, sem)
 
 
 def main() -> None:
@@ -511,7 +519,8 @@ def main() -> None:
         grupos[e["o"]].append(e)
     obras = []
     for k, eds in grupos.items():
-        eds.sort(key=nota_edicao, reverse=True)
+        maior = max(volume(e) for e in eds)
+        eds.sort(key=lambda e: nota_edicao(e, maior), reverse=True)
         nums = sorted({e["n"] for e in eds})
         obras.append({"k": k, "nums": nums, "t": eds[0]["t"], "eds": [e["s"] for e in eds]})
     obras.sort(key=lambda o: [int(p) if p.isdigit() else p for p in re.split(r"(\d+)", o["k"])])
