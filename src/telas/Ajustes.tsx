@@ -127,6 +127,7 @@ function PainelAtualizacao() {
         </label>
       </div>
       {ultima > 0 && <p className="mudo pequeno">Última verificação: {new Date(ultima).toLocaleString("pt-BR")}</p>}
+      {localStorage.getItem("ultimoErroAtualizacao") && <p className="mudo pequeno">Última falha: {localStorage.getItem("ultimoErroAtualizacao")}</p>}
     </section>
   );
 }

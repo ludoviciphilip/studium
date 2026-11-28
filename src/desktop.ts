@@ -54,7 +54,8 @@ export async function verificar(silencioso = false) {
     if (nova && localStorage.getItem("versaoIgnorada") === nova.versao && silencioso) mudar({ fase: "em-dia", quando: Date.now() });
     else mudar(nova ? { fase: "disponivel", nova } : { fase: "em-dia", quando: Date.now() });
   } catch (err) {
-    // offline ou GitHub fora: em verificação silenciosa, não incomoda
+    // offline ou GitHub fora: em verificação silenciosa, não incomoda (mas fica registrado)
+    localStorage.setItem("ultimoErroAtualizacao", `${new Date().toLocaleString("pt-BR")}: ${err}`);
     mudar(silencioso ? { fase: "parado" } : { fase: "erro", msg: String(err) });
   }
 }

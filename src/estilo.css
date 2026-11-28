@@ -360,6 +360,7 @@ a.cartao:hover { transform: translateY(-2px); }
 .aviso-atualizacao-cab b { display: block; font-family: var(--serif); }
 .aviso-atualizacao-cab small { color: var(--tinta-3); font-size: .8rem; }
 .aviso-atualizacao .acoes { margin: 0; }
+.aviso-atualizacao .link { justify-self: start; }
 .aviso-atualizacao-notas { font-size: .85rem; white-space: pre-wrap; max-height: 160px; overflow-y: auto; background: var(--papel); border-radius: 8px; padding: 8px 10px; }
 @keyframes sobe { from { opacity: 0; transform: translateY(12px); } }
 
