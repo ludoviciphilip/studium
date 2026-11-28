@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Catalogo, Curso, Edicao, Obra, Trilha } from "./tipos";
+import { migrarChaves } from "./db";
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -59,10 +60,15 @@ export function carregarCatalogo(): Promise<Indice> {
 export function carregarCurso(slug: string): Promise<Curso> {
   let p = cursosCache.get(slug);
   if (!p) {
-    p = fetch(`${BASE}data/cursos/${slug}.json`).then((r) => {
-      if (!r.ok) throw new Error(`curso ${slug}: HTTP ${r.status}`);
-      return r.json();
-    });
+    p = fetch(`${BASE}data/cursos/${slug}.json`)
+      .then((r) => {
+        if (!r.ok) throw new Error(`curso ${slug}: HTTP ${r.status}`);
+        return r.json() as Promise<Curso>;
+      })
+      .then(async (c) => {
+        if (c.ant) await migrarChaves(slug, c.ant).catch(() => undefined);
+        return c;
+      });
     p.catch(() => cursosCache.delete(slug));
     cursosCache.set(slug, p);
   }

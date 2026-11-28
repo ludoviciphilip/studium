@@ -138,6 +138,42 @@ export async function salvarNota(s: string, k: string, ti: string, texto: string
   else await db.notas.put({ id, s, k, ti, texto, em: Date.now() });
 }
 
+/**
+ * Quando o catálogo funde itens repetidos, o curso traz `ant` (chave antiga ->
+ * atual). Move progresso, notas, favoritos e trechos para a chave atual, sem
+ * sobrescrever o que já existir nela. Roda uma vez por curso/versão do mapa.
+ */
+export async function migrarChaves(s: string, ant: Record<string, string>) {
+  const marca = `migrado:${s}:${Object.keys(ant).length}`;
+  if (localStorage.getItem(marca)) return;
+  await db.transaction("rw", [db.progresso, db.notas, db.favoritos, db.trechos, db.estante], async () => {
+    for (const [velha, nova] of Object.entries(ant)) {
+      const de = `${s}|${velha}`, para = `${s}|${nova}`;
+      const p = await db.progresso.get(de);
+      if (p) {
+        const atual = await db.progresso.get(para);
+        if (!atual || (!atual.feito && p.feito)) await db.progresso.put({ ...p, id: para, k: nova });
+        await db.progresso.delete(de);
+      }
+      const n = await db.notas.get(de);
+      if (n) {
+        const atual = await db.notas.get(para);
+        await db.notas.put({ ...n, id: para, k: nova, texto: atual ? `${atual.texto}\n\n${n.texto}` : n.texto });
+        await db.notas.delete(de);
+      }
+      const f = await db.favoritos.get(de);
+      if (f) {
+        await db.favoritos.put({ ...f, id: para, k: nova });
+        await db.favoritos.delete(de);
+      }
+      await db.trechos.where("[s+k]").equals([s, velha]).modify({ k: nova });
+      const na = await db.estante.where("s").equals(s).first();
+      if (na?.ultimoItem === velha) await db.estante.update(na.o, { ultimoItem: nova });
+    }
+  });
+  localStorage.setItem(marca, "1");
+}
+
 // ---- backup ------------------------------------------------------------
 
 const TABELAS = ["estante", "progresso", "notas", "trechos", "favoritos", "sessoes", "trilhas"] as const;

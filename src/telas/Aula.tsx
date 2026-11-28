@@ -119,7 +119,7 @@ function AulaInner({ ind }: { ind: Indice }) {
       <div className="aula-principal">
         <nav className="migalhas">
           <Link to={`/curso/${slug}`}><Icone nome="voltar" tam={14} /> {e.n} · {e.t}</Link>
-          <span className="mudo">{secTitulo} · {idx + 1} de {lista.length}</span>
+          <span className="mudo">{atual.g ? `${atual.g} · ` : `${secTitulo} · `}{idx + 1} de {lista.length}</span>
         </nav>
         {atual.yt ? (
           <YouTube
@@ -153,11 +153,17 @@ function AulaInner({ ind }: { ind: Indice }) {
         {atual.ax && atual.ax.length > 0 && (
           <div className="anexos">
             <b>Material desta aula</b>
-            {atual.ax.map((a) => (
-              <a key={a.u} href={a.u} target="_blank" rel="noreferrer" className="anexo">
-                <Icone nome="pdf" tam={15} /> {a.sol ? "Solução: " : ""}{a.t}
-              </a>
-            ))}
+            {atual.ax.map((a) =>
+              a.k && a.v ? (
+                <Link key={a.u} to={`/curso/${slug}/aula/${a.k}`} className="anexo">
+                  <Icone nome="play" tam={13} cheio /> {a.t}
+                </Link>
+              ) : (
+                <a key={a.u} href={a.u} target="_blank" rel="noreferrer" className="anexo">
+                  <Icone nome="pdf" tam={15} /> {a.sol && !/^solu/i.test(a.t) ? "Solução: " : ""}{a.t}
+                </a>
+              )
+            )}
           </div>
         )}
         <div className="vizinhos">
@@ -225,14 +231,15 @@ function AulaInner({ ind }: { ind: Indice }) {
         )}
         {aba === "lista" && (
           <ol className="itens compacta">
-            {lista.map((i) => (
+            {lista.map((i, n) => [
+              i.g && i.g !== lista[n - 1]?.g ? <li key={`g-${n}`} className="grupo">{i.g}</li> : null,
               <li key={i.k} className={"item" + (prog.get(i.k)?.feito ? " feito" : "") + (i.k === item ? " atual" : "")}>
                 <button className={"marcar" + (prog.get(i.k)?.feito ? " ok" : "")} onClick={() => marcarFeito(slug, i.k, !prog.get(i.k)?.feito)}>
                   {prog.get(i.k)?.feito && <Icone nome="check" tam={12} />}
                 </button>
                 <Link to={`/curso/${slug}/aula/${i.k}`} className="item-link"><span className="item-titulo">{rotuloCurto(i)}</span></Link>
-              </li>
-            ))}
+              </li>,
+            ])}
           </ol>
         )}
       </aside>

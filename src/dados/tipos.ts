@@ -35,7 +35,13 @@ export interface Catalogo {
   obras: Obra[];
 }
 
-export interface Anexo { t: string; u: string; sol?: number }
+export interface Anexo {
+  t: string;
+  u: string;
+  sol?: number;
+  k?: string;   // item do próprio curso (abre dentro do app)
+  v?: number;   // é vídeo
+}
 
 export interface Item {
   k: string;        // chave estável do recurso (progresso usa isto)
@@ -45,6 +51,7 @@ export interface Item {
   yt?: string;
   n?: string;
   ax?: Anexo[];
+  g?: string;       // unidade/módulo do curso (cursos organizados em sessões)
 }
 
 export interface Secao { id: string; t: string; itens: Item[] }
@@ -55,6 +62,7 @@ export interface Curso {
   u: string;
   secoes: Secao[];
   pag?: { t: string; u: string }[]; // páginas do site do curso (Syllabus, Calendar…)
+  ant?: Record<string, string>;     // chave antiga -> chave atual (itens fundidos)
 }
 
 export interface PassoTrilha { nums: string[]; obra: string; nota?: string; opcional?: boolean }

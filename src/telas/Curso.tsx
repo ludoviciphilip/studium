@@ -176,11 +176,12 @@ function SecaoLista({ sec, slug, prog, favs, notas, trechos, e }: {
       </button>
       {aberta && (
         <ol className="itens">
-          {sec.itens.map((i) => {
+          {sec.itens.map((i, idx) => {
             const p = prog.get(i.k);
+            const cabecalho = i.g && i.g !== sec.itens[idx - 1]?.g ? <li key={`g-${idx}`} className="grupo">{i.g}</li> : null;
             const feito = !!p?.feito;
             const parcial = !feito && p?.pos && p.dur ? p.pos / p.dur : 0;
-            return (
+            return [cabecalho,
               <li key={i.k} className={"item" + (feito ? " feito" : "")}>
                 <button
                   className={"marcar" + (feito ? " ok" : "")}
@@ -200,8 +201,8 @@ function SecaoLista({ sec, slug, prog, favs, notas, trechos, e }: {
                 <button className={"fav" + (favs.has(i.k) ? " on" : "")} title="Favoritar" onClick={() => alternarFavorito(slug, i.k, `${e.n} · ${i.t}`)}>
                   <Icone nome="estrela" tam={16} cheio={favs.has(i.k)} />
                 </button>
-              </li>
-            );
+              </li>,
+            ];
           })}
         </ol>
       )}
