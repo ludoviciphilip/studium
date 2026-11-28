@@ -1,0 +1,181 @@
+import { useEffect, useState } from "react";
+import type { Catalogo, Curso, Edicao, Obra, Trilha } from "./tipos";
+
+const BASE = import.meta.env.BASE_URL;
+
+let catalogoP: Promise<Indice> | null = null;
+const cursosCache = new Map<string, Promise<Curso>>();
+let trilhasP: Promise<Trilha[]> | null = null;
+
+export interface Indice {
+  cat: Catalogo;
+  edicao: Map<string, Edicao>;
+  obra: Map<string, Obra>;
+  busca: { obra: Obra; texto: string; nums: string; titulo: string; profs: string }[];
+  departamentos: { id: string; nome: string; n: number }[];
+}
+
+export const normalizar = (s: string) =>
+  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+function indexar(cat: Catalogo): Indice {
+  const edicao = new Map(cat.edicoes.map((e) => [e.s, e]));
+  const obra = new Map(cat.obras.map((o) => [o.k, o]));
+  const busca = cat.obras.map((o) => {
+    const eds = o.eds.map((s) => edicao.get(s)!).filter(Boolean);
+    const texto = normalizar(
+      [o.t, ...eds.map((e) => e.t), ...eds.flatMap((e) => e.p), ...eds.flatMap((e) => e.tp), ...eds.flatMap((e) => e.dep)].join(" | ")
+    );
+    const nums = normalizar([o.k, ...o.nums, ...eds.flatMap((e) => e.x)].join(" "));
+    const titulo = " " + normalizar(o.t).replace(/[^a-z0-9]+/g, " ") + " ";
+    const profs = " " + normalizar(eds.flatMap((e) => e.p).join(" ")).replace(/[^a-z0-9]+/g, " ") + " ";
+    return { obra: o, texto, nums, titulo, profs };
+  });
+  const deps = new Map<string, { id: string; nome: string; n: number }>();
+  for (const o of cat.obras) {
+    const e = edicao.get(o.eds[0]);
+    e?.dn.forEach((id, i) => {
+      const d = deps.get(id) ?? { id, nome: e.dep[i], n: 0 };
+      d.n++;
+      deps.set(id, d);
+    });
+  }
+  const departamentos = [...deps.values()].sort((a, b) =>
+    a.id.localeCompare(b.id, "en", { numeric: true })
+  );
+  return { cat, edicao, obra, busca, departamentos };
+}
+
+export function carregarCatalogo(): Promise<Indice> {
+  catalogoP ??= fetch(`${BASE}data/catalogo.json`)
+    .then((r) => {
+      if (!r.ok) throw new Error(`catálogo: HTTP ${r.status}`);
+      return r.json();
+    })
+    .then(indexar);
+  return catalogoP;
+}
+
+export function carregarCurso(slug: string): Promise<Curso> {
+  let p = cursosCache.get(slug);
+  if (!p) {
+    p = fetch(`${BASE}data/cursos/${slug}.json`).then((r) => {
+      if (!r.ok) throw new Error(`curso ${slug}: HTTP ${r.status}`);
+      return r.json();
+    });
+    p.catch(() => cursosCache.delete(slug));
+    cursosCache.set(slug, p);
+  }
+  return p;
+}
+
+export function carregarTrilhas(): Promise<Trilha[]> {
+  trilhasP ??= fetch(`${BASE}data/trilhas.json`).then((r) => (r.ok ? r.json() : []));
+  return trilhasP;
+}
+
+function usePromessa<T>(f: (() => Promise<T>) | null, deps: unknown[]): { dado?: T; erro?: string } {
+  const [st, setSt] = useState<{ dado?: T; erro?: string }>({});
+  useEffect(() => {
+    if (!f) return;
+    let vivo = true;
+    setSt({});
+    f().then(
+      (dado) => vivo && setSt({ dado }),
+      (e) => vivo && setSt({ erro: String(e?.message ?? e) })
+    );
+    return () => {
+      vivo = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps);
+  return st;
+}
+
+export const useCatalogo = () => usePromessa(carregarCatalogo, []);
+export const useCurso = (slug?: string) => usePromessa(slug ? () => carregarCurso(slug) : null, [slug]);
+export const useTrilhas = () => usePromessa(carregarTrilhas, []);
+
+// ---- busca --------------------------------------------------------------
+
+export interface Filtros {
+  video?: boolean;
+  scholar?: boolean;
+  nivel?: "" | "undergraduate" | "graduate";
+  dep?: string;
+}
+
+export function buscar(ind: Indice, consulta: string, filtros: Filtros, limite = 120): Obra[] {
+  const q = normalizar(consulta.trim());
+  const termos = q.split(/\s+/).filter(Boolean);
+  const res: { o: Obra; nota: number }[] = [];
+  for (const b of ind.busca) {
+    const e = ind.edicao.get(b.obra.eds[0])!;
+    if (filtros.video && !b.obra.eds.some((s) => (ind.edicao.get(s)?.c.videos ?? 0) >= 3)) continue;
+    if (filtros.scholar && !b.obra.eds.some((s) => ind.edicao.get(s)?.sc)) continue;
+    if (filtros.nivel && !e.nv.includes(filtros.nivel)) continue;
+    if (filtros.dep && !e.dn.includes(filtros.dep)) continue;
+    let nota = 0;
+    if (termos.length) {
+      for (const t of termos) {
+        if (b.nums.split(" ").includes(t)) nota += 50;
+        else if (b.nums.includes(t) && /\d/.test(t)) nota += 20;
+        else if (b.titulo.includes(` ${t} `)) nota += 12;
+        else if (b.profs.includes(` ${t} `)) nota += 11;
+        else if (b.titulo.includes(` ${t}`)) nota += 7;
+        else if (b.texto.includes(t)) nota += 3;
+        else {
+          nota = -1;
+          break;
+        }
+      }
+      if (nota < 0) continue;
+      if (b.titulo.trim() === q) nota += 30;
+    }
+    // desempate: cursos com vídeo e com várias edições primeiro
+    nota += (e.c.videos ? 2 : 0) + Math.min(b.obra.eds.length, 4) * 0.2;
+    res.push({ o: b.obra, nota });
+  }
+  res.sort((a, b) => b.nota - a.nota);
+  return res.slice(0, limite).map((r) => r.o);
+}
+
+// ---- formatação ------------------------------------------------------------
+
+const SEM: Record<string, string> = {
+  Fall: "2º sem.", Spring: "1º sem.", Summer: "verão", "January IAP": "IAP", IAP: "IAP",
+};
+export const rotuloEdicao = (e: Edicao) =>
+  [e.sc ? "Scholar" : null, e.a ? `${e.a}` : null, e.sem ? SEM[e.sem] ?? e.sem : null]
+    .filter(Boolean)
+    .join(" · ");
+
+export const urlCapa = (e?: Edicao) => e?.img ?? undefined;
+
+export function tempo(seg: number) {
+  seg = Math.max(0, Math.floor(seg));
+  const h = Math.floor(seg / 3600);
+  const m = Math.floor((seg % 3600) / 60);
+  const s = seg % 60;
+  return h ? `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}` : `${m}:${String(s).padStart(2, "0")}`;
+}
+
+export function duracaoHumana(seg: number) {
+  const h = Math.floor(seg / 3600);
+  const m = Math.round((seg % 3600) / 60);
+  if (h && m) return `${h} h ${m} min`;
+  if (h) return `${h} h`;
+  return `${m} min`;
+}
+
+/** Itens que contam para a barra de progresso: as aulas, ou tudo se o curso não tiver aulas. */
+export function itensDoProgresso(c: Curso) {
+  const aulas = c.secoes.find((s) => s.id === "aulas");
+  return aulas ? aulas.itens : c.secoes.flatMap((s) => s.itens);
+}
+
+export function totalDoProgresso(e: Edicao) {
+  const c = e.c ?? {};
+  if (c.aulas) return c.aulas;
+  return Object.entries(c).filter(([k]) => k !== "videos").reduce((a, [, v]) => a + v, 0);
+}

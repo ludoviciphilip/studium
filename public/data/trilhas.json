@@ -1,0 +1,685 @@
+[
+ {
+  "id": "economia",
+  "titulo": "Ciência Econômica",
+  "subtitulo": "O bacharelado do Departamento 14 (Economics)",
+  "descricao": "Segue a estrutura do curso 14-1 do MIT: os dois princípios, a matemática das ciências exatas que todo aluno do MIT faz, o núcleo intermediário de micro e macro, estatística e econometria, e eletivas. Monte a ordem como quiser — esta é só a sugerida.",
+  "cor": "#c8553d",
+  "blocos": [
+   {
+    "titulo": "Princípios",
+    "passos": [
+     {
+      "nums": [
+       "14.01SC",
+       "14.01"
+      ],
+      "nota": "Gruber. A edição Scholar foi feita para quem estuda sozinho.",
+      "obra": "14.01"
+     },
+     {
+      "nums": [
+       "14.02"
+      ],
+      "nota": "Macroeconomia introdutória.",
+      "obra": "14.02"
+     }
+    ]
+   },
+   {
+    "titulo": "Ferramentas matemáticas",
+    "passos": [
+     {
+      "nums": [
+       "18.01SC",
+       "18.01"
+      ],
+      "nota": "Cálculo de uma variável.",
+      "obra": "18.01"
+     },
+     {
+      "nums": [
+       "18.02SC",
+       "18.02"
+      ],
+      "nota": "Cálculo multivariável — otimização com restrições vem daqui.",
+      "obra": "18.02"
+     },
+     {
+      "nums": [
+       "18.06SC",
+       "18.06"
+      ],
+      "nota": "Álgebra linear (Strang). Indispensável para econometria.",
+      "opcional": true,
+      "obra": "18.06"
+     }
+    ]
+   },
+   {
+    "titulo": "Núcleo intermediário",
+    "passos": [
+     {
+      "nums": [
+       "14.04",
+       "14.03"
+      ],
+      "nota": "Teoria microeconômica intermediária.",
+      "obra": "14.04"
+     },
+     {
+      "nums": [
+       "14.05",
+       "14.06"
+      ],
+      "nota": "Macroeconomia intermediária.",
+      "obra": "14.05"
+     }
+    ]
+   },
+   {
+    "titulo": "Estatística e econometria",
+    "passos": [
+     {
+      "nums": [
+       "14.310X",
+       "14.310",
+       "14.30"
+      ],
+      "nota": "Métodos estatísticos em economia.",
+      "obra": "14.310X"
+     },
+     {
+      "nums": [
+       "14.32",
+       "14.320"
+      ],
+      "nota": "Econometria.",
+      "obra": "14.32"
+     }
+    ]
+   },
+   {
+    "titulo": "Eletivas sugeridas",
+    "passos": [
+     {
+      "nums": [
+       "14.12"
+      ],
+      "nota": "Teoria dos jogos aplicada.",
+      "opcional": true,
+      "obra": "14.12"
+     },
+     {
+      "nums": [
+       "14.13"
+      ],
+      "nota": "Psicologia e economia (comportamental).",
+      "opcional": true,
+      "obra": "14.13"
+     },
+     {
+      "nums": [
+       "14.41"
+      ],
+      "nota": "Finanças públicas.",
+      "opcional": true,
+      "obra": "14.41"
+     },
+     {
+      "nums": [
+       "14.54"
+      ],
+      "nota": "Comércio internacional.",
+      "opcional": true,
+      "obra": "14.54"
+     },
+     {
+      "nums": [
+       "14.73"
+      ],
+      "nota": "Os desafios da pobreza mundial (Duflo e Banerjee).",
+      "opcional": true,
+      "obra": "14.73"
+     },
+     {
+      "nums": [
+       "14.15",
+       "14.16"
+      ],
+      "nota": "Redes / estratégia e informação.",
+      "opcional": true,
+      "obra": "14.15"
+     },
+     {
+      "nums": [
+       "14.27"
+      ],
+      "nota": "Economia e e-commerce.",
+      "opcional": true,
+      "obra": "14.27"
+     },
+     {
+      "nums": [
+       "14.64"
+      ],
+      "nota": "Economia do trabalho.",
+      "opcional": true,
+      "obra": "14.64"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "computacao",
+  "titulo": "Ciência da Computação",
+  "subtitulo": "O bacharelado 6-3 (Computer Science and Engineering)",
+  "descricao": "Programação, matemática discreta, algoritmos, arquitetura e sistemas, nessa ordem. Os números novos (6.1210) e antigos (6.006) do MIT são a mesma disciplina — aqui eles aparecem juntos, como edições da mesma obra.",
+  "cor": "#3d6fc8",
+  "blocos": [
+   {
+    "titulo": "Começo",
+    "passos": [
+     {
+      "nums": [
+       "6.100A",
+       "6.0001"
+      ],
+      "nota": "Introdução à programação em Python.",
+      "obra": "6.100A"
+     },
+     {
+      "nums": [
+       "6.100B",
+       "6.0002"
+      ],
+      "nota": "Pensamento computacional e ciência de dados.",
+      "obra": "6.100B"
+     },
+     {
+      "nums": [
+       "18.01SC",
+       "18.01"
+      ],
+      "nota": "Cálculo I (requisito geral do MIT).",
+      "obra": "18.01"
+     },
+     {
+      "nums": [
+       "18.02SC",
+       "18.02"
+      ],
+      "nota": "Cálculo II.",
+      "obra": "18.02"
+     }
+    ]
+   },
+   {
+    "titulo": "Fundamentos",
+    "passos": [
+     {
+      "nums": [
+       "6.1200",
+       "6.042"
+      ],
+      "nota": "Matemática para ciência da computação (lógica, provas, combinatória).",
+      "obra": "6.1200"
+     },
+     {
+      "nums": [
+       "6.1210",
+       "6.006"
+      ],
+      "nota": "Introdução a algoritmos.",
+      "obra": "6.1210"
+     },
+     {
+      "nums": [
+       "6.1910",
+       "6.004"
+      ],
+      "nota": "Estruturas computacionais (do transistor ao processador).",
+      "obra": "6.1910"
+     }
+    ]
+   },
+   {
+    "titulo": "Núcleo avançado",
+    "passos": [
+     {
+      "nums": [
+       "6.1220",
+       "6.046"
+      ],
+      "nota": "Projeto e análise de algoritmos.",
+      "obra": "6.1220"
+     },
+     {
+      "nums": [
+       "6.1020",
+       "6.031",
+       "6.005"
+      ],
+      "nota": "Engenharia de software.",
+      "obra": "6.1020"
+     },
+     {
+      "nums": [
+       "6.1800",
+       "6.033"
+      ],
+      "nota": "Engenharia de sistemas de computação.",
+      "obra": "6.1800"
+     },
+     {
+      "nums": [
+       "18.404",
+       "6.1400",
+       "6.045"
+      ],
+      "nota": "Teoria da computação (Sipser).",
+      "obra": "18.404"
+     }
+    ]
+   },
+   {
+    "titulo": "Matemática de apoio",
+    "passos": [
+     {
+      "nums": [
+       "18.06SC",
+       "18.06"
+      ],
+      "nota": "Álgebra linear.",
+      "obra": "18.06"
+     },
+     {
+      "nums": [
+       "6.3700",
+       "6.041",
+       "18.05"
+      ],
+      "nota": "Probabilidade.",
+      "obra": "6.3700"
+     }
+    ]
+   },
+   {
+    "titulo": "Eletivas sugeridas",
+    "passos": [
+     {
+      "nums": [
+       "6.3900",
+       "6.036"
+      ],
+      "nota": "Aprendizado de máquina.",
+      "opcional": true,
+      "obra": "6.3900"
+     },
+     {
+      "nums": [
+       "6.4100",
+       "6.034"
+      ],
+      "nota": "Inteligência artificial (Winston).",
+      "opcional": true,
+      "obra": "6.4100"
+     },
+     {
+      "nums": [
+       "6.1810",
+       "6.828"
+      ],
+      "nota": "Sistemas operacionais.",
+      "opcional": true,
+      "obra": "6.1810"
+     },
+     {
+      "nums": [
+       "6.5840",
+       "6.824"
+      ],
+      "nota": "Sistemas distribuídos.",
+      "opcional": true,
+      "obra": "6.5840"
+     },
+     {
+      "nums": [
+       "6.1060",
+       "6.172"
+      ],
+      "nota": "Engenharia de desempenho.",
+      "opcional": true,
+      "obra": "6.1060"
+     },
+     {
+      "nums": [
+       "6.1100",
+       "6.035"
+      ],
+      "nota": "Compiladores.",
+      "opcional": true,
+      "obra": "6.1100"
+     },
+     {
+      "nums": [
+       "6.5060",
+       "6.851"
+      ],
+      "nota": "Estruturas de dados avançadas (Demaine).",
+      "opcional": true,
+      "obra": "6.5060"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "matematica",
+  "titulo": "Matemática",
+  "subtitulo": "O bacharelado do Departamento 18",
+  "descricao": "Do cálculo à matemática pura: análise real, álgebra abstrata e topologia. Os cursos Scholar (SC) foram reorganizados para estudo individual e costumam ser a melhor porta de entrada.",
+  "cor": "#5c8a6b",
+  "blocos": [
+   {
+    "titulo": "Cálculo e equações",
+    "passos": [
+     {
+      "nums": [
+       "18.01SC",
+       "18.01"
+      ],
+      "obra": "18.01"
+     },
+     {
+      "nums": [
+       "18.02SC",
+       "18.02"
+      ],
+      "obra": "18.02"
+     },
+     {
+      "nums": [
+       "18.03SC",
+       "18.03"
+      ],
+      "nota": "Equações diferenciais.",
+      "obra": "18.03"
+     },
+     {
+      "nums": [
+       "18.06SC",
+       "18.06"
+      ],
+      "nota": "Álgebra linear.",
+      "obra": "18.06"
+     }
+    ]
+   },
+   {
+    "titulo": "Ponte para a matemática pura",
+    "passos": [
+     {
+      "nums": [
+       "18.100A",
+       "18.100B",
+       "18.100C"
+      ],
+      "nota": "Análise real.",
+      "obra": "18.100A"
+     },
+     {
+      "nums": [
+       "18.700"
+      ],
+      "nota": "Álgebra linear (teórica).",
+      "obra": "18.700"
+     },
+     {
+      "nums": [
+       "18.600",
+       "18.05"
+      ],
+      "nota": "Probabilidade.",
+      "obra": "18.600"
+     }
+    ]
+   },
+   {
+    "titulo": "Avançado",
+    "passos": [
+     {
+      "nums": [
+       "18.701"
+      ],
+      "nota": "Álgebra I.",
+      "obra": "18.701"
+     },
+     {
+      "nums": [
+       "18.702"
+      ],
+      "nota": "Álgebra II.",
+      "opcional": true,
+      "obra": "18.702"
+     },
+     {
+      "nums": [
+       "18.04",
+       "18.112"
+      ],
+      "nota": "Variável complexa.",
+      "obra": "18.04"
+     },
+     {
+      "nums": [
+       "18.901"
+      ],
+      "nota": "Introdução à topologia.",
+      "opcional": true,
+      "obra": "18.901"
+     },
+     {
+      "nums": [
+       "18.650",
+       "18.6501"
+      ],
+      "nota": "Estatística.",
+      "opcional": true,
+      "obra": "18.650"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fisica",
+  "titulo": "Física",
+  "subtitulo": "O bacharelado do Departamento 8",
+  "descricao": "Mecânica, eletromagnetismo, ondas, e então a sequência quântica e a física estatística. O cálculo e as equações diferenciais andam junto.",
+  "cor": "#8a5c9e",
+  "blocos": [
+   {
+    "titulo": "Física clássica",
+    "passos": [
+     {
+      "nums": [
+       "8.01SC",
+       "8.01"
+      ],
+      "nota": "Mecânica clássica.",
+      "obra": "8.01"
+     },
+     {
+      "nums": [
+       "8.02"
+      ],
+      "nota": "Eletricidade e magnetismo.",
+      "obra": "8.02"
+     },
+     {
+      "nums": [
+       "8.03SC",
+       "8.03"
+      ],
+      "nota": "Vibrações e ondas.",
+      "obra": "8.03"
+     },
+     {
+      "nums": [
+       "18.03SC",
+       "18.03"
+      ],
+      "nota": "Equações diferenciais.",
+      "obra": "18.03"
+     }
+    ]
+   },
+   {
+    "titulo": "Física moderna",
+    "passos": [
+     {
+      "nums": [
+       "8.04"
+      ],
+      "nota": "Mecânica quântica I.",
+      "obra": "8.04"
+     },
+     {
+      "nums": [
+       "8.05"
+      ],
+      "nota": "Mecânica quântica II.",
+      "obra": "8.05"
+     },
+     {
+      "nums": [
+       "8.06"
+      ],
+      "nota": "Mecânica quântica III.",
+      "opcional": true,
+      "obra": "8.06"
+     },
+     {
+      "nums": [
+       "8.033"
+      ],
+      "nota": "Relatividade.",
+      "obra": "8.033"
+     },
+     {
+      "nums": [
+       "8.044"
+      ],
+      "nota": "Física estatística.",
+      "obra": "8.044"
+     }
+    ]
+   },
+   {
+    "titulo": "Aprofundamento",
+    "passos": [
+     {
+      "nums": [
+       "8.09"
+      ],
+      "nota": "Mecânica clássica III.",
+      "opcional": true,
+      "obra": "8.09"
+     },
+     {
+      "nums": [
+       "8.07",
+       "8.311"
+      ],
+      "nota": "Eletromagnetismo avançado.",
+      "opcional": true,
+      "obra": "8.07"
+     },
+     {
+      "nums": [
+       "8.286"
+      ],
+      "nota": "O universo primordial (cosmologia).",
+      "opcional": true,
+      "obra": "8.286"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "financas",
+  "titulo": "Finanças e Modelagem Quantitativa",
+  "subtitulo": "Uma trilha curta, montada a partir da Sloan e do Dep. 18",
+  "descricao": "Não é um curso do MIT: é uma sequência sugerida para quem quer a base de finanças corporativas, investimentos e a matemática por trás dos modelos.",
+  "cor": "#b08a3e",
+  "blocos": [
+   {
+    "titulo": "Base",
+    "passos": [
+     {
+      "nums": [
+       "15.401"
+      ],
+      "nota": "Teoria de finanças I.",
+      "obra": "15.401"
+     },
+     {
+      "nums": [
+       "15.402"
+      ],
+      "nota": "Teoria de finanças II.",
+      "opcional": true,
+      "obra": "15.402"
+     },
+     {
+      "nums": [
+       "18.05"
+      ],
+      "nota": "Probabilidade e estatística.",
+      "obra": "18.05"
+     }
+    ]
+   },
+   {
+    "titulo": "Quantitativo",
+    "passos": [
+     {
+      "nums": [
+       "18.S096"
+      ],
+      "nota": "Tópicos de matemática com aplicações em finanças.",
+      "obra": "18.S096"
+     },
+     {
+      "nums": [
+       "15.433"
+      ],
+      "nota": "Investimentos.",
+      "opcional": true,
+      "obra": "15.433"
+     },
+     {
+      "nums": [
+       "15.450"
+      ],
+      "nota": "Métodos analíticos em finanças.",
+      "opcional": true,
+      "obra": "15.450"
+     },
+     {
+      "nums": [
+       "14.384",
+       "14.32"
+      ],
+      "nota": "Séries temporais / econometria.",
+      "opcional": true,
+      "obra": "14.384"
+     }
+    ]
+   }
+  ]
+ }
+]

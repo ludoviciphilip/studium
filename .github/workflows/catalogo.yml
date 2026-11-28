@@ -1,0 +1,32 @@
+# Toda segunda-feira baixa o catálogo do OCW de novo e, se mudou, faz commit.
+name: Catálogo
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Coletar (API pública do MIT Learn)
+        run: cd pipeline && python3 coletar.py --forcar --threads 6
+      - name: Montar JSON estáticos
+        run: cd pipeline && python3 montar.py
+      - name: Commit se mudou
+        run: |
+          git config user.name "estante-bot"
+          git config user.email "estante-bot@users.noreply.github.com"
+          git add public/data
+          if git diff --cached --quiet; then echo "sem mudanças"; exit 0; fi
+          git commit -m "catálogo: atualização semanal"
+          git push
