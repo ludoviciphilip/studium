@@ -84,6 +84,7 @@ Download the file for your system from the [latest release](https://github.com/l
 The installers aren't code-signed by Apple or Microsoft yet. The first time you open the app, Windows SmartScreen or macOS Gatekeeper may ask you to confirm. On macOS, right-click the app and choose **Open**.
 
 On Linux the desktop app uses WebKitGTK. The AppImage already includes the GStreamer plugins it needs to play video. If you use the `.deb` or build it yourself, install `gstreamer1.0-plugins-good`, `gstreamer1.0-plugins-bad` and `gstreamer1.0-libav` (on Arch: `gst-plugins-good gst-plugins-bad gst-libav`).
+On Linux, the AppImage uses your system's `webkit2gtk-4.1` when it is compatible (much smoother); set `STUDIUM_WEBKIT=embutido` to force the bundled copy.
 If the window opens blank on some GPU/driver combination, start it with `WEBKIT_DISABLE_DMABUF_RENDERER=1` (slower, but always works).
 
 ## How it works

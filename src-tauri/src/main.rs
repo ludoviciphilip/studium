@@ -2,6 +2,8 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod atualizacao;
+#[cfg(target_os = "linux")]
+mod webkit_sistema;
 
 use tauri::{LogicalSize, Manager, Size, WebviewUrl, WebviewWindowBuilder};
 use tauri_plugin_window_state::StateFlags;
@@ -35,6 +37,9 @@ fn corrigir_tamanho_absurdo(app: &tauri::AppHandle) {
 }
 
 fn main() {
+    #[cfg(target_os = "linux")]
+    webkit_sistema::usar_se_compativel();
+
     // Linux: o renderizador DMABUF do WebKitGTK fica LIGADO (é o caminho com GPU;
     // desligá-lo deixava a interface lenta, p. ex. ao digitar na busca). Se em
     // alguma máquina a janela abrir em branco, rode com

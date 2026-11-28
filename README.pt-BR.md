@@ -79,6 +79,7 @@ Baixe o arquivo do seu sistema na [última versão](https://github.com/ludovicip
 Os instaladores ainda não têm assinatura da Apple nem da Microsoft. Na primeira vez que você abrir o app, o SmartScreen do Windows ou o Gatekeeper do macOS podem pedir confirmação. No macOS, clique com o botão direito no app e escolha **Abrir**.
 
 No Linux o app usa o WebKitGTK. O AppImage já vem com os plugins do GStreamer que o vídeo precisa. Se usar o `.deb` ou compilar você mesmo, instale `gstreamer1.0-plugins-good`, `gstreamer1.0-plugins-bad` e `gstreamer1.0-libav` (no Arch: `gst-plugins-good gst-plugins-bad gst-libav`).
+No Linux, o AppImage usa o `webkit2gtk-4.1` do sistema quando ele é compatível, o que deixa tudo bem mais fluido. Para forçar a cópia embutida, use `STUDIUM_WEBKIT=embutido`.
 Se a janela abrir em branco em alguma combinação de placa de vídeo e driver, abra com `WEBKIT_DISABLE_DMABUF_RENDERER=1` (fica mais lento, mas sempre funciona).
 
 ## Como funciona por dentro

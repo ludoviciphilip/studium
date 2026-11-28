@@ -1,5 +1,9 @@
 # Novidades
 
+## 0.1.7
+
+- Linux: o app ficou bem mais leve para digitar, rolar e clicar. O AppImage leva junto uma versão antiga do WebKitGTK, que desenha a página inteira na CPU, numa thread só. Agora, se o sistema tiver um webkit2gtk-4.1 compatível e os plugins de vídeo do GStreamer, o app usa o do sistema. Se faltar algo, continua com o que vem junto. Para forçar a cópia embutida: `STUDIUM_WEBKIT=embutido`.
+
 ## 0.1.6
 
 - Edição mais completa por padrão: quando uma disciplina tem várias edições, o Studium abre a que tem vídeos e mais material, e não mais simplesmente a mais nova. Exemplo: o 8.02 abria a edição de 2019, que está vazia, e agora abre a de 2007, com 181 itens. Em Ajustes dá para voltar a preferir a mais recente, e na página de cada curso o seletor mostra quantos itens cada edição tem.
