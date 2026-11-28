@@ -1,5 +1,9 @@
 # Novidades
 
+## 0.1.4
+
+- Linux: o app podia fechar sozinho ao abrir, se o tamanho de janela guardado da vez anterior tivesse ficado absurdo (acontece em alguns compositores Wayland). Agora o Linux só lembra se a janela estava maximizada ou em tela cheia. Nos outros sistemas, uma janela maior que o monitor volta ao tamanho padrão.
+
 ## 0.1.3
 
 - Busca mais rápida: o campo do Explorar responde na hora enquanto você digita, e os resultados só são recalculados depois de uma pausa curta na digitação. Eles aparecem 48 por vez, com o botão "Mostrar mais".

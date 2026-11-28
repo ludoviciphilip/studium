@@ -3,11 +3,36 @@
 
 mod atualizacao;
 
-use tauri::{WebviewUrl, WebviewWindowBuilder};
+use tauri::{LogicalSize, Manager, Size, WebviewUrl, WebviewWindowBuilder};
+use tauri_plugin_window_state::StateFlags;
 
 /// Porta FIXA do servidor local. O IndexedDB (progresso, notas…) é guardado por
 /// origem (http://localhost:PORTA): mudar a porta = começar com a estante vazia.
 const PORTA: u16 = 47813;
+
+/// O que o app lembra da janela entre aberturas. No Linux, só maximizada/tela
+/// cheia: no Wayland a posição não existe para o app, e o compositor já chegou a
+/// reportar tamanhos absurdos (28960×32640) que, restaurados, derrubavam o GTK
+/// (não consegue alocar o buffer da janela e dá SIGSEGV).
+fn flags_janela() -> StateFlags {
+    if cfg!(target_os = "linux") {
+        StateFlags::MAXIMIZED | StateFlags::FULLSCREEN | StateFlags::VISIBLE | StateFlags::DECORATIONS
+    } else {
+        StateFlags::all()
+    }
+}
+
+/// Rede de segurança para os outros sistemas: janela restaurada maior que o
+/// monitor volta ao tamanho padrão.
+fn corrigir_tamanho_absurdo(app: &tauri::AppHandle) {
+    let Some(janela) = app.get_webview_window("main") else { return };
+    let (Ok(tam), Ok(Some(monitor))) = (janela.outer_size(), janela.current_monitor()) else { return };
+    let m = monitor.size();
+    if tam.width > m.width.saturating_mul(2) || tam.height > m.height.saturating_mul(2) {
+        let _ = janela.set_size(Size::Logical(LogicalSize::new(1360.0, 880.0)));
+        let _ = janela.center();
+    }
+}
 
 fn main() {
     // Linux: o renderizador DMABUF do WebKitGTK fica LIGADO (é o caminho com GPU;
@@ -17,7 +42,7 @@ fn main() {
 
     let mut app = tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
-        .plugin(tauri_plugin_window_state::Builder::default().build())
+        .plugin(tauri_plugin_window_state::Builder::default().with_state_flags(flags_janela()).build())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .invoke_handler(tauri::generate_handler![
             atualizacao::versao_app,
@@ -42,6 +67,7 @@ fn main() {
             .inner_size(1360.0, 880.0)
             .min_inner_size(420.0, 600.0)
             .build()?;
+        corrigir_tamanho_absurdo(app.handle());
         if std::env::var_os("STUDIUM_AUTOTESTE_ATUALIZACAO").is_some() {
             atualizacao::autoteste(app.handle().clone());
         }
