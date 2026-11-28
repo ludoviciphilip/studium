@@ -177,7 +177,7 @@ a.cartao:hover { transform: translateY(-2px); }
 .calendario i[data-n="3"] { background: color-mix(in srgb, var(--acento) 80%, var(--papel-2)); }
 .calendario i[data-n="4"] { background: var(--acento); }
 
-.grade-trilhas { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.grade-trilhas { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
 .trilha-cartao { display: flex; gap: 14px; align-items: center; border-left: 5px solid var(--cor); }
 .trilha-cartao .proximo { font-size: .82rem; margin-top: 6px; color: var(--tinta-2); }
 .trilha-bola { width: 44px; height: 44px; border-radius: 50%; background: var(--cor); flex: none; opacity: .85; }
