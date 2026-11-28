@@ -3,6 +3,24 @@ import type { Catalogo, Curso, Edicao, Obra, Trilha } from "./tipos";
 import { migrarChaves } from "./db";
 
 const BASE = import.meta.env.BASE_URL;
+// No app desktop os dados vêm embutidos na versão instalada. Para trilhas novas e
+// a atualização semanal do catálogo chegarem sem precisar de versão nova, o app
+// busca primeiro a cópia publicada no site e só usa a embutida se estiver
+// offline (ou o site falhar).
+const SITE = "https://ludoviciphilip.github.io/studium/";
+const ehDesktop = !!(window as unknown as { __TAURI__?: unknown }).__TAURI__;
+
+async function buscarDados(caminho: string): Promise<Response> {
+  if (ehDesktop) {
+    try {
+      const r = await fetch(SITE + caminho, { signal: AbortSignal.timeout(8000) });
+      if (r.ok) return r;
+    } catch {
+      /* offline: cai para a cópia embutida */
+    }
+  }
+  return fetch(BASE + caminho);
+}
 
 let catalogoP: Promise<Indice> | null = null;
 const cursosCache = new Map<string, Promise<Curso>>();
@@ -48,7 +66,7 @@ function indexar(cat: Catalogo): Indice {
 }
 
 export function carregarCatalogo(): Promise<Indice> {
-  catalogoP ??= fetch(`${BASE}data/catalogo.json`)
+  catalogoP ??= buscarDados("data/catalogo.json")
     .then((r) => {
       if (!r.ok) throw new Error(`catálogo: HTTP ${r.status}`);
       return r.json();
@@ -60,7 +78,7 @@ export function carregarCatalogo(): Promise<Indice> {
 export function carregarCurso(slug: string): Promise<Curso> {
   let p = cursosCache.get(slug);
   if (!p) {
-    p = fetch(`${BASE}data/cursos/${slug}.json`)
+    p = buscarDados(`data/cursos/${slug}.json`)
       .then((r) => {
         if (!r.ok) throw new Error(`curso ${slug}: HTTP ${r.status}`);
         return r.json() as Promise<Curso>;
@@ -76,7 +94,7 @@ export function carregarCurso(slug: string): Promise<Curso> {
 }
 
 export function carregarTrilhas(): Promise<Trilha[]> {
-  trilhasP ??= fetch(`${BASE}data/trilhas.json`).then((r) => (r.ok ? r.json() : []));
+  trilhasP ??= buscarDados("data/trilhas.json").then((r) => (r.ok ? r.json() : []));
   return trilhasP;
 }
 

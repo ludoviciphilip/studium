@@ -1,5 +1,10 @@
 # Novidades
 
+## 0.1.5
+
+- Trilhas novas: Engenharia da Computação, Ciência Política e Direito e Instituições.
+- O app desktop passa a buscar o catálogo e as trilhas no site, então trilhas novas e a atualização semanal do catálogo chegam sem precisar de versão nova. Sem internet, ele usa a cópia que vem junto com o app.
+
 ## 0.1.4
 
 - Linux: o app podia fechar sozinho ao abrir, se o tamanho de janela guardado da vez anterior tivesse ficado absurdo (acontece em alguns compositores Wayland). Agora o Linux só lembra se a janela estava maximizada ou em tela cheia. Nos outros sistemas, uma janela maior que o monitor volta ao tamanho padrão.
