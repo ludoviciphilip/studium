@@ -681,5 +681,628 @@
     ]
    }
   ]
+ },
+ {
+  "id": "engenharia-computacao",
+  "titulo": "Engenharia da Computação",
+  "subtitulo": "O bacharelado 6-2 (Electrical Engineering and Computer Science), lado hardware",
+  "descricao": "Do circuito ao computador: física e matemática da engenharia, circuitos e sinais, eletrônica, sistemas digitais com FPGA, arquitetura de computadores e sistemas operacionais. Segue o caminho do curso 6-2 do MIT, que junta engenharia elétrica e computação. Monte a ordem como quiser — esta é só a sugerida.",
+  "cor": "#2e8a7a",
+  "blocos": [
+   {
+    "titulo": "Base",
+    "passos": [
+     {
+      "nums": [
+       "6.100A"
+      ],
+      "nota": "Programação em Python — vai ser a ferramenta de tudo que vem depois.",
+      "obra": "6.100A"
+     },
+     {
+      "nums": [
+       "18.01SC",
+       "18.01"
+      ],
+      "nota": "Cálculo de uma variável.",
+      "obra": "18.01"
+     },
+     {
+      "nums": [
+       "18.02SC",
+       "18.02"
+      ],
+      "nota": "Cálculo multivariável.",
+      "obra": "18.02"
+     },
+     {
+      "nums": [
+       "8.02",
+       "8.02T"
+      ],
+      "nota": "Eletricidade e magnetismo: a física por trás de todo circuito.",
+      "obra": "8.02"
+     },
+     {
+      "nums": [
+       "18.03SC",
+       "18.03"
+      ],
+      "nota": "Equações diferenciais — circuitos com capacitor e indutor são EDOs.",
+      "obra": "18.03"
+     },
+     {
+      "nums": [
+       "18.06SC",
+       "18.06"
+      ],
+      "nota": "Álgebra linear.",
+      "opcional": true,
+      "obra": "18.06"
+     }
+    ]
+   },
+   {
+    "titulo": "Introdução à EECS",
+    "passos": [
+     {
+      "nums": [
+       "6.0101"
+      ],
+      "nota": "Robôs, circuitos e programação num curso só: a porta de entrada do departamento.",
+      "obra": "6.0101"
+     },
+     {
+      "nums": [
+       "6.02"
+      ],
+      "nota": "Comunicação digital: bits, códigos e redes.",
+      "opcional": true,
+      "obra": "6.02"
+     }
+    ]
+   },
+   {
+    "titulo": "Circuitos e sinais",
+    "passos": [
+     {
+      "nums": [
+       "6.2000"
+      ],
+      "nota": "Circuitos e eletrônica (Agarwal), com vídeos das aulas.",
+      "obra": "6.2000"
+     },
+     {
+      "nums": [
+       "6.3000",
+       "RES.6-007"
+      ],
+      "nota": "Sinais e sistemas, com vídeos (Oppenheim).",
+      "obra": "6.3000"
+     },
+     {
+      "nums": [
+       "RES.6-010"
+      ],
+      "nota": "Sistemas com realimentação eletrônica.",
+      "opcional": true,
+      "obra": "RES.6-010"
+     }
+    ]
+   },
+   {
+    "titulo": "Do transistor ao processador",
+    "passos": [
+     {
+      "nums": [
+       "6.1910"
+      ],
+      "nota": "Estruturas de computação: portas lógicas, assembly, um processador RISC-V completo e caches. O coração da trilha.",
+      "obra": "6.1910"
+     },
+     {
+      "nums": [
+       "6.012"
+      ],
+      "nota": "Dispositivos e circuitos microeletrônicos: como o transistor funciona.",
+      "obra": "6.012"
+     },
+     {
+      "nums": [
+       "6.2050"
+      ],
+      "nota": "Laboratório de sistemas digitais: projeto em FPGA com Verilog.",
+      "obra": "6.2050"
+     }
+    ]
+   },
+   {
+    "titulo": "Arquitetura e sistemas",
+    "passos": [
+     {
+      "nums": [
+       "6.823"
+      ],
+      "nota": "Arquitetura de computadores: pipeline, superescalar, memória, multiprocessadores.",
+      "obra": "6.823"
+     },
+     {
+      "nums": [
+       "6.1810"
+      ],
+      "nota": "Engenharia de sistemas operacionais: um kernel de verdade (xv6).",
+      "obra": "6.1810"
+     },
+     {
+      "nums": [
+       "6.1800"
+      ],
+      "nota": "Engenharia de sistemas computacionais: como sistemas grandes são projetados.",
+      "obra": "6.1800"
+     }
+    ]
+   },
+   {
+    "titulo": "Eletivas sugeridas",
+    "passos": [
+     {
+      "nums": [
+       "6.884"
+      ],
+      "nota": "Sistemas digitais complexos.",
+      "opcional": true,
+      "obra": "6.884"
+     },
+     {
+      "nums": [
+       "6.374"
+      ],
+      "nota": "Circuitos integrados digitais (VLSI).",
+      "opcional": true,
+      "obra": "6.374"
+     },
+     {
+      "nums": [
+       "6.301"
+      ],
+      "nota": "Circuitos de estado sólido (analógico).",
+      "opcional": true,
+      "obra": "6.301"
+     },
+     {
+      "nums": [
+       "6.013"
+      ],
+      "nota": "Eletromagnetismo e aplicações.",
+      "opcional": true,
+      "obra": "6.013"
+     },
+     {
+      "nums": [
+       "6.622"
+      ],
+      "nota": "Eletrônica de potência, com vídeos.",
+      "opcional": true,
+      "obra": "6.622"
+     },
+     {
+      "nums": [
+       "RES.6-008"
+      ],
+      "nota": "Processamento digital de sinais, com vídeos.",
+      "opcional": true,
+      "obra": "RES.6-008"
+     },
+     {
+      "nums": [
+       "6.5660"
+      ],
+      "nota": "Segurança de sistemas computacionais, com vídeos.",
+      "opcional": true,
+      "obra": "6.5660"
+     },
+     {
+      "nums": [
+       "6.1060"
+      ],
+      "nota": "Engenharia de desempenho de software: o hardware visto pelo programador.",
+      "opcional": true,
+      "obra": "6.1060"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ciencia-politica",
+  "titulo": "Ciência Política",
+  "subtitulo": "O bacharelado do Departamento 17 (Political Science)",
+  "descricao": "Segue a estrutura do curso 17 do MIT: as três grandes áreas (política americana, comparada e relações internacionais), métodos e teoria dos jogos, economia política e eletivas. Quase todos os cursos de política do OCW são de leituras e anotações, sem vídeos.",
+  "cor": "#9e3d5c",
+  "blocos": [
+   {
+    "titulo": "Fundamentos",
+    "passos": [
+     {
+      "nums": [
+       "24.04",
+       "17.01"
+      ],
+      "nota": "Justiça: as grandes teorias de como uma sociedade deve ser organizada.",
+      "obra": "24.04"
+     },
+     {
+      "nums": [
+       "17.20"
+      ],
+      "nota": "O processo político americano.",
+      "obra": "17.20"
+     },
+     {
+      "nums": [
+       "17.50"
+      ],
+      "nota": "Introdução à política comparada.",
+      "obra": "17.50"
+     },
+     {
+      "nums": [
+       "17.41"
+      ],
+      "nota": "Introdução às relações internacionais.",
+      "obra": "17.41"
+     }
+    ]
+   },
+   {
+    "titulo": "Métodos",
+    "passos": [
+     {
+      "nums": [
+       "17.801"
+      ],
+      "nota": "Escopo e métodos da ciência política.",
+      "obra": "17.801"
+     },
+     {
+      "nums": [
+       "17.810"
+      ],
+      "nota": "Teoria dos jogos aplicada à política.",
+      "obra": "17.810"
+     },
+     {
+      "nums": [
+       "14.12"
+      ],
+      "nota": "Teoria dos jogos econômica, com vídeos — complemento ótimo.",
+      "opcional": true,
+      "obra": "14.12"
+     },
+     {
+      "nums": [
+       "17.871"
+      ],
+      "nota": "Laboratório de ciência política (dados e pesquisa).",
+      "opcional": true,
+      "obra": "17.871"
+     }
+    ]
+   },
+   {
+    "titulo": "Economia política",
+    "passos": [
+     {
+      "nums": [
+       "14.75"
+      ],
+      "nota": "Economia política e desenvolvimento econômico.",
+      "obra": "14.75"
+     },
+     {
+      "nums": [
+       "17.196"
+      ],
+      "nota": "Globalização.",
+      "opcional": true,
+      "obra": "17.196"
+     },
+     {
+      "nums": [
+       "17.181"
+      ],
+      "nota": "Sustentabilidade: economia política, ciência e políticas públicas.",
+      "opcional": true,
+      "obra": "17.181"
+     }
+    ]
+   },
+   {
+    "titulo": "Instituições e comportamento",
+    "passos": [
+     {
+      "nums": [
+       "17.251"
+      ],
+      "nota": "O Congresso e o sistema político americano.",
+      "obra": "17.251"
+     },
+     {
+      "nums": [
+       "17.263"
+      ],
+      "nota": "Eleições americanas.",
+      "obra": "17.263"
+     },
+     {
+      "nums": [
+       "17.317"
+      ],
+      "nota": "Política social americana.",
+      "opcional": true,
+      "obra": "17.317"
+     },
+     {
+      "nums": [
+       "11.002"
+      ],
+      "nota": "Como se fazem políticas públicas.",
+      "opcional": true,
+      "obra": "11.002"
+     }
+    ]
+   },
+   {
+    "titulo": "Política internacional e conflito",
+    "passos": [
+     {
+      "nums": [
+       "17.40"
+      ],
+      "nota": "Política externa americana.",
+      "obra": "17.40"
+     },
+     {
+      "nums": [
+       "17.42"
+      ],
+      "nota": "Causas e prevenção da guerra.",
+      "obra": "17.42"
+     },
+     {
+      "nums": [
+       "17.584"
+      ],
+      "nota": "Relações civis-militares.",
+      "opcional": true,
+      "obra": "17.584"
+     },
+     {
+      "nums": [
+       "17.449"
+      ],
+      "nota": "Tecnologias emergentes e segurança internacional.",
+      "opcional": true,
+      "obra": "17.449"
+     }
+    ]
+   },
+   {
+    "titulo": "Política comparada",
+    "passos": [
+     {
+      "nums": [
+       "17.55"
+      ],
+      "nota": "Introdução aos estudos latino-americanos.",
+      "opcional": true,
+      "obra": "17.55"
+     },
+     {
+      "nums": [
+       "17.523"
+      ],
+      "nota": "Etnia e raça na política mundial.",
+      "opcional": true,
+      "obra": "17.523"
+     },
+     {
+      "nums": [
+       "17.581"
+      ],
+      "nota": "Motins, rebeliões e revoluções.",
+      "opcional": true,
+      "obra": "17.581"
+     },
+     {
+      "nums": [
+       "17.561"
+      ],
+      "nota": "Política europeia.",
+      "opcional": true,
+      "obra": "17.561"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "direito",
+  "titulo": "Direito e Instituições",
+  "subtitulo": "Filosofia do direito, direito e sociedade, direito aplicado",
+  "descricao": "O MIT não tem faculdade de direito, então esta não é uma graduação: é um caminho pelos cursos de direito que existem espalhados pelo OCW, de filosofia e história até direito empresarial e propriedade intelectual. Boa parte é de leituras e anotações, sem vídeos.",
+  "cor": "#7a5a3a",
+  "blocos": [
+   {
+    "titulo": "Fundamentos",
+    "passos": [
+     {
+      "nums": [
+       "24.04",
+       "17.01"
+      ],
+      "nota": "Justiça: as teorias morais e políticas por trás das leis.",
+      "obra": "24.04"
+     },
+     {
+      "nums": [
+       "24.235"
+      ],
+      "nota": "Filosofia do direito: o que é a lei e por que obedecê-la.",
+      "obra": "24.235"
+     },
+     {
+      "nums": [
+       "21A.219"
+      ],
+      "nota": "Direito e sociedade: a lei vista pela antropologia.",
+      "obra": "21A.219"
+     }
+    ]
+   },
+   {
+    "titulo": "Direito na história",
+    "passos": [
+     {
+      "nums": [
+       "21H.224"
+      ],
+      "nota": "Direito e sociedade na história dos EUA.",
+      "obra": "21H.224"
+     },
+     {
+      "nums": [
+       "21H.907"
+      ],
+      "nota": "Julgamentos que fizeram história.",
+      "opcional": true,
+      "obra": "21H.907"
+     },
+     {
+      "nums": [
+       "21H.319"
+      ],
+      "nota": "Raça, crime e cidadania no direito americano.",
+      "opcional": true,
+      "obra": "21H.319"
+     },
+     {
+      "nums": [
+       "17.271"
+      ],
+      "nota": "Encarceramento em massa nos Estados Unidos.",
+      "opcional": true,
+      "obra": "17.271"
+     }
+    ]
+   },
+   {
+    "titulo": "Direitos e justiça",
+    "passos": [
+     {
+      "nums": [
+       "11.164"
+      ],
+      "nota": "Direitos humanos dentro e fora do país.",
+      "obra": "11.164"
+     },
+     {
+      "nums": [
+       "21A.442"
+      ],
+      "nota": "Violência, direitos humanos e justiça.",
+      "opcional": true,
+      "obra": "21A.442"
+     },
+     {
+      "nums": [
+       "11.368"
+      ],
+      "nota": "Direito e política de justiça ambiental.",
+      "opcional": true,
+      "obra": "11.368"
+     },
+     {
+      "nums": [
+       "11.166"
+      ],
+      "nota": "Direito, movimentos sociais e políticas públicas.",
+      "opcional": true,
+      "obra": "11.166"
+     }
+    ]
+   },
+   {
+    "titulo": "Direito empresarial e econômico",
+    "passos": [
+     {
+      "nums": [
+       "15.615"
+      ],
+      "nota": "Direito para empreendedores e gestores.",
+      "obra": "15.615"
+     },
+     {
+      "nums": [
+       "15.617"
+      ],
+      "nota": "O direito das finanças corporativas e dos mercados.",
+      "obra": "15.617"
+     },
+     {
+      "nums": [
+       "15.649"
+      ],
+      "nota": "O direito das fusões e aquisições.",
+      "opcional": true,
+      "obra": "15.649"
+     },
+     {
+      "nums": [
+       "11.493"
+      ],
+      "nota": "Aspectos legais da propriedade e do uso do solo.",
+      "opcional": true,
+      "obra": "11.493"
+     }
+    ]
+   },
+   {
+    "titulo": "Tecnologia e propriedade intelectual",
+    "passos": [
+     {
+      "nums": [
+       "15.628"
+      ],
+      "nota": "Patentes, direitos autorais e propriedade intelectual.",
+      "obra": "15.628"
+     },
+     {
+      "nums": [
+       "6.912"
+      ],
+      "nota": "Introdução ao direito autoral.",
+      "opcional": true,
+      "obra": "6.912"
+     },
+     {
+      "nums": [
+       "6.901"
+      ],
+      "nota": "Invenções e patentes.",
+      "opcional": true,
+      "obra": "6.901"
+     },
+     {
+      "nums": [
+       "6.805"
+      ],
+      "nota": "Ética e direito na fronteira eletrônica.",
+      "opcional": true,
+      "obra": "6.805"
+     }
+    ]
+   }
+  ]
  }
 ]

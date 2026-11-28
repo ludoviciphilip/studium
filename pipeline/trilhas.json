@@ -147,5 +147,133 @@
     {"nums": ["14.384", "14.32"], "nota": "Séries temporais / econometria.", "opcional": true}
    ]}
   ]
+ },
+ {
+  "id": "engenharia-computacao",
+  "titulo": "Engenharia da Computação",
+  "subtitulo": "O bacharelado 6-2 (Electrical Engineering and Computer Science), lado hardware",
+  "descricao": "Do circuito ao computador: física e matemática da engenharia, circuitos e sinais, eletrônica, sistemas digitais com FPGA, arquitetura de computadores e sistemas operacionais. Segue o caminho do curso 6-2 do MIT, que junta engenharia elétrica e computação. Monte a ordem como quiser — esta é só a sugerida.",
+  "cor": "#2e8a7a",
+  "blocos": [
+   {"titulo": "Base", "passos": [
+    {"nums": ["6.100A"], "nota": "Programação em Python — vai ser a ferramenta de tudo que vem depois."},
+    {"nums": ["18.01SC", "18.01"], "nota": "Cálculo de uma variável."},
+    {"nums": ["18.02SC", "18.02"], "nota": "Cálculo multivariável."},
+    {"nums": ["8.02", "8.02T"], "nota": "Eletricidade e magnetismo: a física por trás de todo circuito."},
+    {"nums": ["18.03SC", "18.03"], "nota": "Equações diferenciais — circuitos com capacitor e indutor são EDOs."},
+    {"nums": ["18.06SC", "18.06"], "nota": "Álgebra linear.", "opcional": true}
+   ]},
+   {"titulo": "Introdução à EECS", "passos": [
+    {"nums": ["6.0101"], "nota": "Robôs, circuitos e programação num curso só: a porta de entrada do departamento."},
+    {"nums": ["6.02"], "nota": "Comunicação digital: bits, códigos e redes.", "opcional": true}
+   ]},
+   {"titulo": "Circuitos e sinais", "passos": [
+    {"nums": ["6.2000"], "nota": "Circuitos e eletrônica (Agarwal), com vídeos das aulas."},
+    {"nums": ["6.3000", "RES.6-007"], "nota": "Sinais e sistemas, com vídeos (Oppenheim)."},
+    {"nums": ["RES.6-010"], "nota": "Sistemas com realimentação eletrônica.", "opcional": true}
+   ]},
+   {"titulo": "Do transistor ao processador", "passos": [
+    {"nums": ["6.1910"], "nota": "Estruturas de computação: portas lógicas, assembly, um processador RISC-V completo e caches. O coração da trilha."},
+    {"nums": ["6.012"], "nota": "Dispositivos e circuitos microeletrônicos: como o transistor funciona."},
+    {"nums": ["6.2050"], "nota": "Laboratório de sistemas digitais: projeto em FPGA com Verilog."}
+   ]},
+   {"titulo": "Arquitetura e sistemas", "passos": [
+    {"nums": ["6.823"], "nota": "Arquitetura de computadores: pipeline, superescalar, memória, multiprocessadores."},
+    {"nums": ["6.1810"], "nota": "Engenharia de sistemas operacionais: um kernel de verdade (xv6)."},
+    {"nums": ["6.1800"], "nota": "Engenharia de sistemas computacionais: como sistemas grandes são projetados."}
+   ]},
+   {"titulo": "Eletivas sugeridas", "passos": [
+    {"nums": ["6.884"], "nota": "Sistemas digitais complexos.", "opcional": true},
+    {"nums": ["6.374"], "nota": "Circuitos integrados digitais (VLSI).", "opcional": true},
+    {"nums": ["6.301"], "nota": "Circuitos de estado sólido (analógico).", "opcional": true},
+    {"nums": ["6.013"], "nota": "Eletromagnetismo e aplicações.", "opcional": true},
+    {"nums": ["6.622"], "nota": "Eletrônica de potência, com vídeos.", "opcional": true},
+    {"nums": ["RES.6-008"], "nota": "Processamento digital de sinais, com vídeos.", "opcional": true},
+    {"nums": ["6.5660"], "nota": "Segurança de sistemas computacionais, com vídeos.", "opcional": true},
+    {"nums": ["6.1060"], "nota": "Engenharia de desempenho de software: o hardware visto pelo programador.", "opcional": true}
+   ]}
+  ]
+ },
+ {
+  "id": "ciencia-politica",
+  "titulo": "Ciência Política",
+  "subtitulo": "O bacharelado do Departamento 17 (Political Science)",
+  "descricao": "Segue a estrutura do curso 17 do MIT: as três grandes áreas (política americana, comparada e relações internacionais), métodos e teoria dos jogos, economia política e eletivas. Quase todos os cursos de política do OCW são de leituras e anotações, sem vídeos.",
+  "cor": "#9e3d5c",
+  "blocos": [
+   {"titulo": "Fundamentos", "passos": [
+    {"nums": ["24.04", "17.01"], "nota": "Justiça: as grandes teorias de como uma sociedade deve ser organizada."},
+    {"nums": ["17.20"], "nota": "O processo político americano."},
+    {"nums": ["17.50"], "nota": "Introdução à política comparada."},
+    {"nums": ["17.41"], "nota": "Introdução às relações internacionais."}
+   ]},
+   {"titulo": "Métodos", "passos": [
+    {"nums": ["17.801"], "nota": "Escopo e métodos da ciência política."},
+    {"nums": ["17.810"], "nota": "Teoria dos jogos aplicada à política."},
+    {"nums": ["14.12"], "nota": "Teoria dos jogos econômica, com vídeos — complemento ótimo.", "opcional": true},
+    {"nums": ["17.871"], "nota": "Laboratório de ciência política (dados e pesquisa).", "opcional": true}
+   ]},
+   {"titulo": "Economia política", "passos": [
+    {"nums": ["14.75"], "nota": "Economia política e desenvolvimento econômico."},
+    {"nums": ["17.196"], "nota": "Globalização.", "opcional": true},
+    {"nums": ["17.181"], "nota": "Sustentabilidade: economia política, ciência e políticas públicas.", "opcional": true}
+   ]},
+   {"titulo": "Instituições e comportamento", "passos": [
+    {"nums": ["17.251"], "nota": "O Congresso e o sistema político americano."},
+    {"nums": ["17.263"], "nota": "Eleições americanas."},
+    {"nums": ["17.317"], "nota": "Política social americana.", "opcional": true},
+    {"nums": ["11.002"], "nota": "Como se fazem políticas públicas.", "opcional": true}
+   ]},
+   {"titulo": "Política internacional e conflito", "passos": [
+    {"nums": ["17.40"], "nota": "Política externa americana."},
+    {"nums": ["17.42"], "nota": "Causas e prevenção da guerra."},
+    {"nums": ["17.584"], "nota": "Relações civis-militares.", "opcional": true},
+    {"nums": ["17.449"], "nota": "Tecnologias emergentes e segurança internacional.", "opcional": true}
+   ]},
+   {"titulo": "Política comparada", "passos": [
+    {"nums": ["17.55"], "nota": "Introdução aos estudos latino-americanos.", "opcional": true},
+    {"nums": ["17.523"], "nota": "Etnia e raça na política mundial.", "opcional": true},
+    {"nums": ["17.581"], "nota": "Motins, rebeliões e revoluções.", "opcional": true},
+    {"nums": ["17.561"], "nota": "Política europeia.", "opcional": true}
+   ]}
+  ]
+ },
+ {
+  "id": "direito",
+  "titulo": "Direito e Instituições",
+  "subtitulo": "Filosofia do direito, direito e sociedade, direito aplicado",
+  "descricao": "O MIT não tem faculdade de direito, então esta não é uma graduação: é um caminho pelos cursos de direito que existem espalhados pelo OCW, de filosofia e história até direito empresarial e propriedade intelectual. Boa parte é de leituras e anotações, sem vídeos.",
+  "cor": "#7a5a3a",
+  "blocos": [
+   {"titulo": "Fundamentos", "passos": [
+    {"nums": ["24.04", "17.01"], "nota": "Justiça: as teorias morais e políticas por trás das leis."},
+    {"nums": ["24.235"], "nota": "Filosofia do direito: o que é a lei e por que obedecê-la."},
+    {"nums": ["21A.219"], "nota": "Direito e sociedade: a lei vista pela antropologia."}
+   ]},
+   {"titulo": "Direito na história", "passos": [
+    {"nums": ["21H.224"], "nota": "Direito e sociedade na história dos EUA."},
+    {"nums": ["21H.907"], "nota": "Julgamentos que fizeram história.", "opcional": true},
+    {"nums": ["21H.319"], "nota": "Raça, crime e cidadania no direito americano.", "opcional": true},
+    {"nums": ["17.271"], "nota": "Encarceramento em massa nos Estados Unidos.", "opcional": true}
+   ]},
+   {"titulo": "Direitos e justiça", "passos": [
+    {"nums": ["11.164"], "nota": "Direitos humanos dentro e fora do país."},
+    {"nums": ["21A.442"], "nota": "Violência, direitos humanos e justiça.", "opcional": true},
+    {"nums": ["11.368"], "nota": "Direito e política de justiça ambiental.", "opcional": true},
+    {"nums": ["11.166"], "nota": "Direito, movimentos sociais e políticas públicas.", "opcional": true}
+   ]},
+   {"titulo": "Direito empresarial e econômico", "passos": [
+    {"nums": ["15.615"], "nota": "Direito para empreendedores e gestores."},
+    {"nums": ["15.617"], "nota": "O direito das finanças corporativas e dos mercados."},
+    {"nums": ["15.649"], "nota": "O direito das fusões e aquisições.", "opcional": true},
+    {"nums": ["11.493"], "nota": "Aspectos legais da propriedade e do uso do solo.", "opcional": true}
+   ]},
+   {"titulo": "Tecnologia e propriedade intelectual", "passos": [
+    {"nums": ["15.628"], "nota": "Patentes, direitos autorais e propriedade intelectual."},
+    {"nums": ["6.912"], "nota": "Introdução ao direito autoral.", "opcional": true},
+    {"nums": ["6.901"], "nota": "Invenções e patentes.", "opcional": true},
+    {"nums": ["6.805"], "nota": "Ética e direito na fronteira eletrônica.", "opcional": true}
+   ]}
+  ]
  }
 ]
