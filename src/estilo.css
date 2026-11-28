@@ -131,7 +131,7 @@ a.cartao:hover { transform: translateY(-2px); }
 .capa-num { color: #fff; font: 700 .9rem var(--serif); text-shadow: 0 1px 2px rgba(0,0,0,.5); }
 .capa-prog { position: absolute; left: 9px; right: 0; bottom: 0; height: 4px; background: rgba(255,255,255,.25); z-index: 3; }
 .capa-prog > div { height: 100%; background: var(--ouro); }
-.capa.pequena { width: 62px; }
+.capa.pequena { width: 62px; flex: none; }
 .capa.pequena .capa-num { font-size: .68rem; }
 .capa.pequena .capa-rotulo { padding: 10px 4px 4px; }
 
@@ -325,7 +325,8 @@ a.cartao:hover { transform: translateY(-2px); }
 .passo.opcional .passo-marca { width: 20px; height: 20px; margin: 24px 8px 0; font-size: 1.2rem; }
 .passo-corpo { flex: 1; display: flex; gap: 14px; background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); padding: 12px; min-width: 0; }
 .passo-corpo:hover { border-color: var(--cor); }
-.passo-corpo > div { min-width: 0; flex: 1; }
+.passo-corpo > div:not(.capa) { min-width: 0; flex: 1; }
+.passo-corpo .capa { align-self: flex-start; }
 .passo-corpo p { margin: 2px 0; font-size: .88rem; }
 .passo-prog { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
 .passo.opcional .passo-corpo { background: transparent; }
