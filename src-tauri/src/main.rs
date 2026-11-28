@@ -10,13 +10,10 @@ use tauri::{WebviewUrl, WebviewWindowBuilder};
 const PORTA: u16 = 47813;
 
 fn main() {
-    // WebKitGTK + driver NVIDIA proprietário costuma abrir janela em branco com o
-    // renderizador DMABUF. Desligar é inofensivo nas outras GPUs.
-    #[cfg(target_os = "linux")]
-    if std::env::var_os("WEBKIT_DISABLE_DMABUF_RENDERER").is_none() {
-        // SAFETY: ainda não há outras threads neste ponto.
-        unsafe { std::env::set_var("WEBKIT_DISABLE_DMABUF_RENDERER", "1") };
-    }
+    // Linux: o renderizador DMABUF do WebKitGTK fica LIGADO (é o caminho com GPU;
+    // desligá-lo deixava a interface lenta, p. ex. ao digitar na busca). Se em
+    // alguma máquina a janela abrir em branco, rode com
+    // WEBKIT_DISABLE_DMABUF_RENDERER=1 — o WebKit respeita a variável sozinho.
 
     let mut app = tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())

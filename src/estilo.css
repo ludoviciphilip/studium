@@ -211,7 +211,8 @@ a.cartao:hover { transform: translateY(-2px); }
 .chip.ativo { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
 .contagem { margin: 14px 0 6px; font-size: .85rem; }
 .lista-obras { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
-.obra { display: flex; gap: 14px; padding: 12px; border-radius: var(--raio); border: 1px solid transparent; }
+.obra { display: flex; gap: 14px; padding: 12px; border-radius: var(--raio); border: 1px solid transparent; content-visibility: auto; contain-intrinsic-size: auto 110px; }
+.mais-resultados { margin-top: 16px; }
 .obra:hover { background: var(--cartao); border-color: var(--linha); box-shadow: var(--sombra); }
 .obra-info { min-width: 0; }
 .obra-info h3 { margin: 2px 0; }

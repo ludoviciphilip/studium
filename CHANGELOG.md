@@ -1,5 +1,10 @@
 # Novidades
 
+## 0.1.3
+
+- Busca mais rápida: o campo do Explorar responde na hora enquanto você digita, e os resultados só são recalculados depois de uma pausa curta na digitação. Eles aparecem 48 por vez, com o botão "Mostrar mais".
+- Linux: o app volta a usar a placa de vídeo para desenhar a interface. A aceleração estava desligada por precaução e deixava tudo mais lento, sobretudo em telas 4K. Se a janela abrir em branco no seu computador, veja a dica no README.
+
 ## 0.1.2
 
 - Aulas na ordem certa: o Studium agora segue a ordem oficial de cada curso no site do OCW (o menu e as galerias de vídeo). Os cursos Scholar, como Álgebra Linear 18.06SC, Cálculo 18.01SC e Mecânica Clássica 8.01SC, deixaram de aparecer fora de ordem.

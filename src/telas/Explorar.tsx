@@ -1,4 +1,4 @@
-import { useDeferredValue, useMemo } from "react";
+import { memo, useDeferredValue, useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { buscar, rotuloEdicao, type Filtros, type Indice } from "../dados/catalogo";
 import { progressoObra, useEstanteMapa, useFeitos } from "../dados/hooks";
@@ -16,7 +16,11 @@ export function Explorar() {
 
 function ExplorarInner({ ind }: { ind: Indice }) {
   const [params, setParams] = useSearchParams();
-  const q = params.get("q") ?? "";
+  // O texto do campo vive em estado local (a digitação não espera nada); a busca
+  // e a URL só acompanham depois de uma pausa curta na digitação.
+  const [texto, setTexto] = useState(params.get("q") ?? "");
+  const q = useAdiado(texto, 180);
+  const [limite, setLimite] = useState(48);
   const filtros: Filtros = {
     video: params.get("video") === "1",
     scholar: params.get("sc") === "1",
@@ -24,12 +28,25 @@ function ExplorarInner({ ind }: { ind: Indice }) {
     dep: params.get("dep") ?? "",
   };
   const qAdiada = useDeferredValue(q);
+  const qUrl = params.get("q") ?? "";
+  useEffect(() => {
+    setLimite(48);
+    if (qUrl !== q) mudar("q", q);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q]);
+  // URL mudou por fora (voltar, link): o campo acompanha
+  useEffect(() => {
+    if (qUrl !== q) setTexto(qUrl);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [qUrl]);
   const algum = qAdiada || filtros.video || filtros.scholar || filtros.nivel || filtros.dep;
   const resultados = useMemo(
     () => (algum ? buscar(ind, qAdiada, filtros) : []),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [ind, qAdiada, filtros.video, filtros.scholar, filtros.nivel, filtros.dep]
   );
+  const visiveis = useMemo(() => resultados.slice(0, limite), [resultados, limite]);
+  const destaques = useMemo(() => DESTAQUES.map((k) => ind.obra.get(k)).filter((o): o is Obra => !!o), [ind]);
   const mudar = (k: string, v: string) => {
     const p = new URLSearchParams(params);
     if (v) p.set(k, v);
@@ -48,9 +65,9 @@ function ExplorarInner({ ind }: { ind: Indice }) {
         <input
           autoFocus
           type="search"
-          value={q}
+          value={texto}
           placeholder="Número, título, professor ou tema — ex.: 18.06, microeconomics, Strang"
-          onChange={(e) => mudar("q", e.target.value)}
+          onChange={(e) => setTexto(e.target.value)}
         />
       </div>
       <div className="filtros">
@@ -76,12 +93,17 @@ function ExplorarInner({ ind }: { ind: Indice }) {
       {algum ? (
         <>
           <p className="mudo contagem">{resultados.length >= 120 ? "120+ resultados — refine a busca" : `${resultados.length} resultado${resultados.length === 1 ? "" : "s"}`}</p>
-          <ListaObras ind={ind} obras={resultados} />
+          <ListaObras ind={ind} obras={visiveis} />
+          {resultados.length > limite && (
+            <button className="botao largo mais-resultados" onClick={() => setLimite((l) => l + 48)}>
+              Mostrar mais {Math.min(48, resultados.length - limite)}
+            </button>
+          )}
         </>
       ) : (
         <>
           <h2 className="secao-titulo">Clássicos para começar</h2>
-          <ListaObras ind={ind} obras={DESTAQUES.map((k) => ind.obra.get(k)).filter((o): o is Obra => !!o)} />
+          <ListaObras ind={ind} obras={destaques} />
           <h2 className="secao-titulo">Departamentos</h2>
           <div className="departamentos">
             {ind.departamentos.filter((d) => d.n >= 5).map((d) => (
@@ -98,7 +120,16 @@ function ExplorarInner({ ind }: { ind: Indice }) {
   );
 }
 
-export function ListaObras({ ind, obras }: { ind: Indice; obras: Obra[] }) {
+function useAdiado<T>(valor: T, ms: number): T {
+  const [v, setV] = useState(valor);
+  useEffect(() => {
+    const t = setTimeout(() => setV(valor), ms);
+    return () => clearTimeout(t);
+  }, [valor, ms]);
+  return v;
+}
+
+export const ListaObras = memo(function ListaObras({ ind, obras }: { ind: Indice; obras: Obra[] }) {
   const estante = useEstanteMapa();
   const feitos = useFeitos();
   return (
@@ -130,4 +161,4 @@ export function ListaObras({ ind, obras }: { ind: Indice; obras: Obra[] }) {
       })}
     </div>
   );
-}
+});
