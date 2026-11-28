@@ -1,0 +1,19 @@
+name: Feature or track request / Sugestão ou trilha
+description: Ideas, new degree tracks, improvements / Ideias, novas trilhas, melhorias
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like? / O que você gostaria?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why? How would it help your studies? / Por quê? Como ajudaria nos estudos?
+  - type: textarea
+    id: track
+    attributes:
+      label: For a new track — courses and source / Para uma trilha nova — cursos e fonte
+      description: Course numbers in order and the degree chart they come from. / Números dos cursos em ordem e de qual grade vieram.

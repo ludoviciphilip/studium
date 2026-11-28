@@ -4,14 +4,86 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#1d1a16" />
+    <title>Studium — estude pelos cursos gratuitos do MIT OpenCourseWare com trilhas e progresso</title>
+    <meta name="description" content="Studium organiza os 2.500+ cursos gratuitos do MIT OpenCourseWare numa biblioteca pessoal: trilhas completas (Economia, Ciência da Computação, Matemática, Física), progresso aula a aula, anotações e trechos marcados no vídeo. Grátis, sem cadastro, funciona no celular e no computador." />
+    <meta name="keywords" content="MIT OpenCourseWare, OCW, cursos gratuitos do MIT, estudar sozinho, autodidata, trilha de estudos, ciência da computação, economia, matemática, física, MOOC, educação aberta" />
+    <meta name="author" content="Luis Felipe (ludoviciphilip)" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://ludoviciphilip.github.io/studium/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Studium" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://ludoviciphilip.github.io/studium/" />
+    <meta property="og:title" content="Studium — sua universidade aberta" />
+    <meta property="og:description" content="Os cursos gratuitos do MIT OpenCourseWare com trilhas, progresso, anotações e trechos marcados no vídeo. Sem cadastro: seus dados ficam no seu aparelho." />
+    <meta property="og:image" content="https://ludoviciphilip.github.io/studium/og.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="Tela inicial do Studium com a aula para continuar, sequência de dias estudados e trilhas" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Studium — sua universidade aberta" />
+    <meta name="twitter:description" content="Os cursos gratuitos do MIT OpenCourseWare com trilhas, progresso e anotações. Sem cadastro." />
+    <meta name="twitter:image" content="https://ludoviciphilip.github.io/studium/og.png" />
+
     <link rel="icon" href="./icone.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icone-192.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-    <title>Studium — sua universidade aberta</title>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Studium",
+        "alternateName": "Studium — sua universidade aberta",
+        "url": "https://ludoviciphilip.github.io/studium/",
+        "image": "https://ludoviciphilip.github.io/studium/og.png",
+        "description": "Biblioteca pessoal para estudar pelos cursos gratuitos do MIT OpenCourseWare, com trilhas, progresso aula a aula, anotações e trechos marcados no vídeo.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web, Android, iOS, Linux, Windows, macOS",
+        "inLanguage": "pt-BR",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+        "license": "https://opensource.org/licenses/MIT",
+        "author": { "@type": "Person", "name": "Luis Felipe", "url": "https://github.com/ludoviciphilip" },
+        "codeRepository": "https://github.com/ludoviciphilip/studium",
+        "downloadUrl": "https://github.com/ludoviciphilip/studium/releases/latest"
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Conteúdo estático para buscadores e para quem está sem JavaScript; o React substitui ao carregar. -->
+      <main class="pre-app">
+        <h1>Studium — sua universidade aberta</h1>
+        <p>
+          Uma biblioteca pessoal para estudar pelos mais de 2.500 cursos gratuitos do
+          <a href="https://ocw.mit.edu">MIT OpenCourseWare</a>. As várias edições de cada disciplina aparecem juntas,
+          cada curso vira uma lista de aulas com progresso, e o vídeo toca ali mesmo.
+        </p>
+        <h2>O que dá para fazer</h2>
+        <ul>
+          <li>Montar sua estante com os cursos que está estudando e ver o progresso de cada um.</li>
+          <li>Seguir trilhas completas: Ciência Econômica, Ciência da Computação, Matemática, Física e Finanças.</li>
+          <li>Retomar o vídeo de onde parou; a aula é marcada como concluída ao chegar no fim.</li>
+          <li>Escrever anotações por aula, marcar trechos importantes no tempo do vídeo e favoritar aulas.</li>
+          <li>Acompanhar dias seguidos de estudo, horas na semana e um calendário de estudo.</li>
+        </ul>
+        <p>Grátis e sem cadastro: tudo fica salvo no seu aparelho. Funciona no navegador, no celular e como app para Linux, Windows e macOS.</p>
+        <noscript><p><strong>O Studium precisa de JavaScript ativado.</strong></p></noscript>
+        <p><a href="https://github.com/ludoviciphilip/studium">Código-fonte no GitHub</a> ·
+          <a href="https://github.com/ludoviciphilip/studium/releases/latest">Baixar o app para computador</a></p>
+      </main>
+    </div>
+    <style>
+      .pre-app { max-width: 720px; margin: 12vh auto; padding: 0 24px; font: 16px/1.6 system-ui, sans-serif; color: #5b5348; }
+      .pre-app h1 { font: 600 2rem/1.2 Georgia, serif; color: #1d1a16; }
+      .pre-app h2 { font: 600 1.2rem Georgia, serif; color: #1d1a16; margin-top: 1.6em; }
+      .pre-app a { color: #c8553d; }
+      @media (prefers-color-scheme: dark) { body { background: #16130f; } .pre-app { color: #bdb2a0; } .pre-app h1, .pre-app h2 { color: #efe6d6; } }
+    </style>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

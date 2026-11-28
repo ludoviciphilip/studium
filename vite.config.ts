@@ -9,12 +9,13 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: ["icone.svg"],
+      includeAssets: ["icone.svg", "og.png", "sitemap.xml"],
       manifest: {
         name: "Studium — sua universidade aberta",
         short_name: "Studium",
         description: "Sua universidade aberta: os cursos do MIT OpenCourseWare com progresso, trilhas e anotações.",
         lang: "pt-BR",
+        categories: ["education", "productivity"],
         theme_color: "#1d1a16",
         background_color: "#f6f1e7",
         display: "standalone",

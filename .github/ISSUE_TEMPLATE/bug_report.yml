@@ -1,0 +1,45 @@
+name: Bug report / Relatar um problema
+description: Something isn't working / Algo não está funcionando
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / O que aconteceu?
+      description: Include the course and lecture if it's about content (e.g. 18.06SC, Lecture 3). / Diga o curso e a aula se for sobre conteúdo.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Como reproduzir
+      placeholder: |
+        1. Open …
+        2. Click …
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where? / Onde?
+      options:
+        - Web app (computer browser) / Webapp no computador
+        - Web app (phone) / Webapp no celular
+        - Desktop app — Windows
+        - Desktop app — macOS
+        - Desktop app — Linux (AppImage)
+        - Desktop app — Linux (.deb)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version / Versão do app
+      description: Desktop — Ajustes → Atualizações. Web app — leave blank / deixe em branco.
+  - type: input
+    id: browser
+    attributes:
+      label: Browser / OS — Navegador / sistema
+      placeholder: Firefox 140 on Ubuntu 24.04
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or anything else / Prints ou algo mais
