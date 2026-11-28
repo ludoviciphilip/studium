@@ -159,14 +159,19 @@ a.cartao:hover { transform: translateY(-2px); }
 .continuar-pos { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: .8rem; color: var(--tinta-3); max-width: 420px; }
 .continuar-nota { font-family: var(--serif); font-style: italic; color: var(--tinta-2); margin-top: 10px; }
 
-.stats { display: grid; grid-template-columns: repeat(3, minmax(140px, 1fr)) 2fr; gap: 12px; margin-top: 18px; align-items: stretch; }
-.stat { background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); padding: 12px 14px; display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; }
-.stat svg { grid-column: 1; grid-row: 1 / 3; color: var(--acento); }
-.stat b, .stat span { grid-column: 2; }
-.stat b { font: 700 1.35rem var(--serif); }
-.stat span { font-size: .78rem; color: var(--tinta-3); }
-.calendario { display: grid; grid-template-rows: repeat(7, auto); grid-auto-flow: column; grid-auto-columns: minmax(7px, 1fr); gap: 3px; background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); padding: 12px; align-content: center; }
-.calendario i { aspect-ratio: 1; max-height: 13px; border-radius: 3px; background: var(--papel-2); }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 12px; margin-top: 18px; align-items: stretch; }
+.stat {
+  background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); padding: 14px 16px; min-width: 0;
+  display: grid; grid-template-columns: 36px 1fr; grid-template-areas: "ic num" "ic rot"; column-gap: 12px; align-content: center;
+}
+.stat svg { grid-area: ic; align-self: center; justify-self: center; width: 36px; height: 36px; padding: 8px; border-radius: 10px; color: var(--acento); background: color-mix(in srgb, var(--acento) 12%, transparent); }
+.stat b { grid-area: num; font: 700 1.4rem/1.15 var(--serif); white-space: nowrap; }
+.stat span { grid-area: rot; font-size: .78rem; line-height: 1.3; color: var(--tinta-3); }
+.calendario-caixa { background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); padding: 10px 14px 12px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.calendario-caixa small { font-size: .72rem; color: var(--tinta-3); display: flex; justify-content: space-between; gap: 10px; }
+.calendario { display: grid; grid-template-rows: repeat(7, 11px); grid-auto-flow: column; grid-auto-columns: 11px; gap: 3px; justify-content: end; overflow: hidden; }
+.calendario i { border-radius: 3px; background: var(--papel-2); }
+.calendario i[data-hoje] { outline: 1.5px solid var(--tinta-3); outline-offset: -1.5px; }
 .calendario i[data-n="1"] { background: color-mix(in srgb, var(--acento) 30%, var(--papel-2)); }
 .calendario i[data-n="2"] { background: color-mix(in srgb, var(--acento) 55%, var(--papel-2)); }
 .calendario i[data-n="3"] { background: color-mix(in srgb, var(--acento) 80%, var(--papel-2)); }
@@ -348,8 +353,9 @@ a.cartao:hover { transform: translateY(-2px); }
 @media (max-width: 1100px) {
   .aula { grid-template-columns: 1fr; }
   .aula-painel { position: static; height: auto; min-height: 420px; }
-  .stats { grid-template-columns: repeat(3, 1fr); }
-  .calendario { grid-column: 1 / -1; }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .calendario-caixa { grid-column: 1 / -1; }
+  .calendario { justify-content: start; }
 }
 @media (max-width: 760px) {
   body { font-size: 15px; }
@@ -365,9 +371,9 @@ a.cartao:hover { transform: translateY(-2px); }
   .conteudo { padding-bottom: 72px; }
   .pagina { padding-top: 22px; }
   .continuar { grid-template-columns: 1fr; }
-  .stats { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-  .stat { grid-template-columns: 1fr; text-align: center; padding: 10px 6px; }
-  .stat svg { grid-row: auto; margin: 0 auto; }
+  .stats { gap: 8px; }
+  .stat { grid-template-columns: 1fr; grid-template-areas: "ic" "num" "rot"; justify-items: center; text-align: center; padding: 12px 6px; row-gap: 4px; }
+  .stat b { font-size: 1.15rem; }
   .prateleira { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 20px 14px; padding: 12px 10px 16px; }
   .lista-obras { grid-template-columns: 1fr; }
   .curso-topo { grid-template-columns: 96px 1fr; gap: 16px; }

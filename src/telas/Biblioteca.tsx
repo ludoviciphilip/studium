@@ -155,9 +155,15 @@ function Calendario({ porDia }: { porDia: Map<string, number> }) {
     const k = hoje(d);
     const seg = porDia.get(k) ?? 0;
     const n = seg === 0 ? 0 : seg < 900 ? 1 : seg < 2700 ? 2 : seg < 5400 ? 3 : 4;
-    cel.push(<i key={k} data-n={n} title={`${d.toLocaleDateString("pt-BR")}: ${seg ? duracaoHumana(seg) : "—"}`} />);
+    cel.push(<i key={k} data-n={n} data-hoje={k === hoje() ? "" : undefined} title={`${d.toLocaleDateString("pt-BR")}: ${seg ? duracaoHumana(seg) : "—"}`} />);
   }
-  return <div className="calendario" aria-label="Dias de estudo">{cel}</div>;
+  const dias = [...porDia.values()].filter((v) => v > 0).length;
+  return (
+    <div className="calendario-caixa">
+      <small><span>Últimas {semanas} semanas</span><span>{dias} {dias === 1 ? "dia" : "dias"} de estudo no total</span></small>
+      <div className="calendario" aria-label="Dias de estudo">{cel}</div>
+    </div>
+  );
 }
 
 function Boasvindas() {
