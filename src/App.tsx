@@ -7,6 +7,7 @@ import { AulaTela } from "./telas/Aula";
 import { TrilhasTela, TrilhaTela } from "./telas/Trilhas";
 import { Caderno } from "./telas/Caderno";
 import { Ajustes } from "./telas/Ajustes";
+import { AvisoAtualizacao } from "./componentes/AvisoAtualizacao";
 
 const NAV = [
   { to: "/", rotulo: "Estante", icone: "estante", end: true },
@@ -40,6 +41,7 @@ function Moldura() {
       <main className="conteudo">
         <Outlet />
       </main>
+      <AvisoAtualizacao />
       <ScrollRestoration />
     </div>
   );

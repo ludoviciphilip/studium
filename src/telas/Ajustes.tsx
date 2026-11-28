@@ -1,9 +1,11 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { apagarTudo, db, exportar, importar } from "../dados/db";
 import { useCatalogo } from "../dados/catalogo";
 import { aplicarTema, temaAtual, type Tema } from "../tema";
 import { Icone } from "../componentes/Icone";
+import { autoVerificar, definirAutoVerificar, ehDesktop, instalar, PAGINA_RELEASES, useAtualizacao, verificar, versaoApp } from "../desktop";
+
 
 export function Ajustes() {
   const [tema, setTema] = useState<Tema>(temaAtual());
@@ -70,6 +72,13 @@ export function Ajustes() {
         {msg && <p className="aviso">{msg}</p>}
       </section>
 
+      {ehDesktop ? <PainelAtualizacao /> : (
+        <section className="painel">
+          <h2>App para computador</h2>
+          <p className="mudo">Existe uma versão desktop (Linux, Windows e macOS) que se atualiza sozinha. <a href={PAGINA_RELEASES} target="_blank" rel="noreferrer">Baixar</a></p>
+        </section>
+      )}
+
       <section className="painel">
         <h2>Catálogo</h2>
         <p className="mudo">{ind ? `${ind.cat.edicoes.length} edições, gerado em ${new Date(ind.cat.gerado).toLocaleDateString("pt-BR")}.` : "…"} Os dados vêm da API pública do MIT Learn e são atualizados periodicamente.</p>
@@ -87,5 +96,37 @@ export function Ajustes() {
         <p>O Studium é um projeto independente, sem vínculo com o MIT. Todo o conteúdo dos cursos pertence aos seus autores e é publicado pelo <a href="https://ocw.mit.edu" target="_blank" rel="noreferrer">MIT OpenCourseWare</a> sob licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br" target="_blank" rel="noreferrer">CC BY-NC-SA 4.0</a>. Os vídeos tocam direto do YouTube do MIT OCW.</p>
       </section>
     </div>
+  );
+}
+
+function PainelAtualizacao() {
+  const e = useAtualizacao();
+  const [versao, setVersao] = useState<string | null>(null);
+  const [auto, setAuto] = useState(autoVerificar());
+  useEffect(() => { versaoApp().then(setVersao); }, []);
+  const ultima = Number(localStorage.getItem("ultimaVerificacao") || 0);
+  return (
+    <section className="painel">
+      <h2>Atualizações</h2>
+      <p>Você está na versão <b>{versao ?? "…"}</b>.{" "}
+        {e.fase === "verificando" && "Procurando novidades…"}
+        {e.fase === "em-dia" && "Está tudo em dia."}
+        {e.fase === "disponivel" && <>A versão <b>{e.nova.versao}</b> já saiu.</>}
+        {e.fase === "baixando" && "Baixando a nova versão…"}
+        {e.fase === "erro" && <span className="mudo">Não consegui verificar ({e.msg}).</span>}
+      </p>
+      <div className="acoes">
+        {e.fase === "disponivel" ? (
+          <button className="botao primario" onClick={() => instalar(e.nova)}><Icone nome="baixar" /> {e.nova.pode_instalar ? "Atualizar e reiniciar" : "Baixar nova versão"}</button>
+        ) : (
+          <button className="botao" disabled={e.fase === "verificando" || e.fase === "baixando"} onClick={() => verificar()}><Icone nome="relogio" /> Verificar agora</button>
+        )}
+        <label className="chip">
+          <input type="checkbox" style={{ display: "inline" }} checked={auto} onChange={(ev) => { setAuto(ev.target.checked); definirAutoVerificar(ev.target.checked); }} />
+          Verificar sozinho ao abrir
+        </label>
+      </div>
+      {ultima > 0 && <p className="mudo pequeno">Última verificação: {new Date(ultima).toLocaleString("pt-BR")}</p>}
+    </section>
   );
 }

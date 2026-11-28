@@ -39,12 +39,25 @@ jobs:
         with:
           workspaces: src-tauri
       - run: npm ci
+      - name: Notas da versão (do CHANGELOG.md)
+        id: notas
+        shell: bash
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          texto=$(awk -v v="$v" '$0 ~ "^## "v"( |$)" {f=1; next} /^## / && f {exit} f' CHANGELOG.md)
+          [ -z "$texto" ] && texto="Studium ${GITHUB_REF_NAME}"
+          { echo "texto<<FIM"; echo "$texto"; echo "FIM"; } >> "$GITHUB_OUTPUT"
       - uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Assina os pacotes de atualização; o app só instala o que for assinado com esta chave.
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
           tagName: ${{ github.ref_name }}
           releaseName: Studium ${{ github.ref_name }}
-          releaseBody: Instaladores do app desktop. O webapp está em https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
-          releaseDraft: true
+          releaseBody: ${{ steps.notas.outputs.texto }}
+          # Publicada direto: o updater só enxerga a "latest" publicada (rascunho não conta).
+          releaseDraft: false
+          includeUpdaterJson: true
           args: ${{ matrix.args }}

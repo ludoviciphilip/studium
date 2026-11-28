@@ -1,6 +1,8 @@
 // Sem janela de console no Windows em release.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod atualizacao;
+
 use tauri::{WebviewUrl, WebviewWindowBuilder};
 
 /// Porta FIXA do servidor local. O IndexedDB (progresso, notas…) é guardado por
@@ -18,7 +20,13 @@ fn main() {
 
     let mut app = tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
-        .plugin(tauri_plugin_window_state::Builder::default().build());
+        .plugin(tauri_plugin_window_state::Builder::default().build())
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .invoke_handler(tauri::generate_handler![
+            atualizacao::versao_app,
+            atualizacao::verificar_atualizacao,
+            atualizacao::instalar_atualizacao
+        ]);
 
     // Em release o app é servido por http://localhost em vez de tauri://: o player
     // do YouTube recusa tocar (erro 153) quando a página não tem uma origem http.
@@ -37,6 +45,9 @@ fn main() {
             .inner_size(1360.0, 880.0)
             .min_inner_size(420.0, 600.0)
             .build()?;
+        if std::env::var_os("STUDIUM_AUTOTESTE_ATUALIZACAO").is_some() {
+            atualizacao::autoteste(app.handle().clone());
+        }
         Ok(())
     })
     .run(tauri::generate_context!())

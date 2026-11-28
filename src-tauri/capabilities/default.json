@@ -2,7 +2,18 @@
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
   "description": "Janela principal (servida por localhost em release)",
-  "windows": ["main"],
-  "remote": { "urls": ["http://localhost:47813/*", "http://localhost:5173/*"] },
-  "permissions": ["core:default", "opener:default", "window-state:default"]
+  "windows": [
+    "main"
+  ],
+  "remote": {
+    "urls": [
+      "http://localhost:47813/*",
+      "http://localhost:5173/*"
+    ]
+  },
+  "permissions": [
+    "core:default",
+    "opener:default",
+    "window-state:default"
+  ]
 }
