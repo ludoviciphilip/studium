@@ -75,6 +75,43 @@
   ]
  },
  {
+  "id": "dados",
+  "titulo": "Ciência de Dados",
+  "subtitulo": "Computação + probabilidade, estatística e aprendizado de máquina",
+  "descricao": "Inspirada no curso 6-14 do MIT (Computação, Economia e Ciência de Dados). A base é a mesma da trilha de Ciência da Computação — o progresso conta nas duas — e o miolo troca a teoria da computação por probabilidade, estatística, álgebra linear aplicada e aprendizado de máquina. O curso introdutório de ML do MIT (6.036) está vazio no OCW, então o caminho de ML passa por IA, métodos matriciais e o 6.867.",
+  "cor": "#c2410c",
+  "blocos": [
+   {"titulo": "Base (a mesma da Computação)", "passos": [
+    {"nums": ["6.100A", "6.0001"], "nota": "Python. Para quem já programa: faça no modo teste."},
+    {"nums": ["6.100B", "6.0002"], "nota": "Pensamento computacional: simulação, estatística e otimização com código."},
+    {"nums": ["18.01SC", "18.01"], "nota": "Cálculo I."},
+    {"nums": ["18.02SC", "18.02"], "nota": "Cálculo II — gradientes e otimização vêm daqui."},
+    {"nums": ["6.1200", "6.042"], "nota": "Matemática para computação: provas, combinatória e probabilidade discreta."},
+    {"nums": ["6.1210", "6.006"], "nota": "Algoritmos."}
+   ]},
+   {"titulo": "Matemática dos dados", "passos": [
+    {"nums": ["18.06SC", "18.06"], "nota": "Álgebra linear (Strang). A linguagem de quase tudo em dados."},
+    {"nums": ["6.3700", "6.041"], "nota": "Probabilidade (Tsitsiklis), com vídeos. A base de toda a estatística. A versão RES.6-012 tem ainda mais vídeos curtos."},
+    {"nums": ["18.065"], "nota": "Métodos matriciais em análise de dados (Strang), com vídeos: SVD, mínimos quadrados, a matemática do aprendizado de máquina."}
+   ]},
+   {"titulo": "Estatística e inferência", "passos": [
+    {"nums": ["18.650"], "nota": "Estatística para aplicações (Rigollet), com vídeos: estimação, testes, regressão."},
+    {"nums": ["18.05"], "nota": "Probabilidade e estatística, com muitos exercícios resolvidos.", "opcional": true},
+    {"nums": ["14.310X", "14.310"], "nota": "Análise de dados para cientistas sociais (Duflo), com vídeos."},
+    {"nums": ["14.32", "14.320"], "nota": "Econometria: causalidade com dados observacionais."}
+   ]},
+   {"titulo": "Aprendizado de máquina e IA", "passos": [
+    {"nums": ["6.4100", "6.034"], "nota": "Inteligência artificial (Winston), com vídeos."},
+    {"nums": ["6.7900", "6.867"], "nota": "Aprendizado de máquina (pós-graduação, notas de aula)."}
+   ]},
+   {"titulo": "Aplicações", "passos": [
+    {"nums": ["15.071"], "nota": "The Analytics Edge: regressão, árvores, clusterização e otimização em casos reais, com quase 200 vídeos."},
+    {"nums": ["18.S096"], "nota": "Matemática aplicada a finanças, com vídeos.", "opcional": true},
+    {"nums": ["6.1060", "6.172"], "nota": "Engenharia de desempenho: quando os dados não cabem no notebook.", "opcional": true}
+   ]}
+  ]
+ },
+ {
   "id": "matematica",
   "titulo": "Matemática",
   "subtitulo": "O bacharelado do Departamento 18",
