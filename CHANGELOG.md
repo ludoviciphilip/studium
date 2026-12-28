@@ -1,5 +1,10 @@
 # Novidades
 
+## Próxima versão
+
+- Trilhas de Matemática e de Física ganharam uma etapa zero de pré-cálculo, com teste de nivelamento e aulas em português. Já está no site.
+- A trilha de Física agora inclui 18.01 e 18.02, na ordem em que a física precisa deles. Isso já chega ao app desktop sem atualizar.
+
 ## 0.1.7
 
 - Linux: o app ficou bem mais leve para digitar, rolar e clicar. O AppImage leva junto uma versão antiga do WebKitGTK, que desenha a página inteira na CPU, numa thread só. Agora, se o sistema tiver um webkit2gtk-4.1 compatível e os plugins de vídeo do GStreamer, o app usa o do sistema. Se faltar algo, continua com o que vem junto. Para forçar a cópia embutida: `STUDIUM_WEBKIT=embutido`.

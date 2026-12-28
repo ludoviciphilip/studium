@@ -67,12 +67,19 @@ export interface Curso {
 
 export interface PassoTrilha { nums: string[]; obra: string; nota?: string; opcional?: boolean }
 export interface BlocoTrilha { titulo: string; passos: PassoTrilha[] }
+/** Material de fora do OCW para estudar antes da trilha. Não conta no progresso. */
+export interface PreparoTrilha {
+  titulo: string;
+  texto?: string;
+  itens: { titulo: string; url: string; fonte: string; nota?: string; opcional?: boolean }[];
+}
 export interface Trilha {
   id: string;
   titulo: string;
   subtitulo?: string;
   descricao?: string;
   cor: string;
+  preparo?: PreparoTrilha; // campo à parte: versões antigas do app desktop o ignoram
   blocos: BlocoTrilha[];
   propria?: boolean;
 }

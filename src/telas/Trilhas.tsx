@@ -144,6 +144,28 @@ function TrilhaInner({ ind }: { ind: Indice }) {
         </div>
       )}
 
+      {tr.preparo && (
+        <section className="bloco">
+          <h2>{tr.preparo.titulo}</h2>
+          {tr.preparo.texto && <p className="mudo preparo-texto">{tr.preparo.texto}</p>}
+          <ol className="passos">
+            {tr.preparo.itens.map((it) => (
+              <li key={it.url} className={`passo externo ${it.opcional ? "opcional" : ""}`}>
+                <div className="passo-marca">{it.opcional ? "·" : 0}</div>
+                <a href={it.url} target="_blank" rel="noreferrer" className="passo-corpo">
+                  <div>
+                    <div className="obra-num">{it.fonte} {it.opcional && <span className="selo">opcional</span>}</div>
+                    <h3>{it.titulo}</h3>
+                    {it.nota && <p className="mudo">{it.nota}</p>}
+                  </div>
+                  <Icone nome="externo" tam={16} />
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
       {tr.blocos.map((b, bi) => (
         <section key={bi} className="bloco">
           <h2>{b.titulo}</h2>

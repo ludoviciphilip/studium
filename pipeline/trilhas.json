@@ -117,6 +117,20 @@
   "subtitulo": "O bacharelado do Departamento 18",
   "descricao": "Do cálculo à matemática pura: análise real, álgebra abstrata e topologia. Os cursos Scholar (SC) foram reorganizados para estudo individual e costumam ser a melhor porta de entrada.",
   "cor": "#5c8a6b",
+  "preparo": {
+   "titulo": "Etapa zero: pré-cálculo",
+   "texto": "Para quem está com a matemática do ensino médio enferrujada. Faça o teste e veja só o que faltar: não é preciso assistir a tudo.",
+   "itens": [
+    {"titulo": "Teste de nivelamento", "url": "https://pt.khanacademy.org/math/precalculus", "fonte": "Khan Academy", "nota": "Faça o “desafio do curso” sem consulta e estude abaixo só os temas em que errar. Pode ignorar números complexos, matrizes e probabilidade."},
+    {"titulo": "Números reais", "url": "https://www.youtube.com/playlist?list=PLQMaKOoo5QmF2-jt567j0yJlntGzKrD2_", "fonte": "Prof. Chico · Unicamp", "nota": "Frações, potências e raízes. 43 vídeos, 7 h."},
+    {"titulo": "Equações e inequações", "url": "https://www.youtube.com/playlist?list=PLQMaKOoo5QmGRPr_lUeRls2Za7key2-c1", "fonte": "Prof. Chico · Unicamp", "nota": "Fatoração, equação do 2º grau, inequações e módulo. 53 vídeos, 9 h."},
+    {"titulo": "Funções", "url": "https://www.youtube.com/playlist?list=PLQMaKOoo5QmHCKSdmJxHOUlCX6H4tmHWK", "fonte": "Prof. Chico · Unicamp", "nota": "Gráficos, transformações e composição. 47 vídeos, 6 h."},
+    {"titulo": "Funções polinomiais", "url": "https://www.youtube.com/playlist?list=PLQMaKOoo5QmF4koXxclFIYPVwOxv0GJ4l", "fonte": "Prof. Chico · Unicamp", "nota": "Função quadrática e divisão de polinômios. 23 vídeos, 3 h 30."},
+    {"titulo": "Exponenciais e logaritmos", "url": "https://www.youtube.com/playlist?list=PLQMaKOoo5QmG5AVwv2sQ4NIUnXxx0zGUG", "fonte": "Prof. Chico · Unicamp", "nota": "Começa pela função inversa. 42 vídeos, 6 h."},
+    {"titulo": "Trigonometria", "url": "https://www.youtube.com/playlist?list=PLQMaKOoo5QmGcGIETMaWDCZu9SBmx0_B9", "fonte": "Prof. Chico · Unicamp", "nota": "Círculo trigonométrico, identidades e equações. 60 vídeos, 9 h."},
+    {"titulo": "Essence of Calculus", "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr", "fonte": "3Blue1Brown", "nota": "A intuição do cálculo em 12 vídeos, 3 h, em inglês. Complementa os exercícios, não substitui.", "opcional": true}
+   ]
+  },
   "blocos": [
    {"titulo": "Cálculo e equações", "passos": [
     {"nums": ["18.01SC", "18.01"]},
@@ -142,14 +156,31 @@
   "id": "fisica",
   "titulo": "Física",
   "subtitulo": "O bacharelado do Departamento 8",
-  "descricao": "Mecânica, eletromagnetismo, ondas, e então a sequência quântica e a física estatística. O cálculo e as equações diferenciais andam junto.",
+  "descricao": "Mecânica, eletromagnetismo, ondas, e então a sequência quântica e a física estatística. O cálculo e as equações diferenciais entram na ordem em que a física precisa deles.",
   "cor": "#8a5c9e",
+  "preparo": {
+   "titulo": "Etapa zero: pré-cálculo",
+   "texto": "Para quem está com a matemática do ensino médio enferrujada. Faça o teste e veja só o que faltar: não é preciso assistir a tudo.",
+   "itens": [
+    {"titulo": "Teste de nivelamento", "url": "https://pt.khanacademy.org/math/precalculus", "fonte": "Khan Academy", "nota": "Faça o “desafio do curso” sem consulta e estude abaixo só os temas em que errar. Pode ignorar números complexos, matrizes e probabilidade."},
+    {"titulo": "Números reais", "url": "https://www.youtube.com/playlist?list=PLQMaKOoo5QmF2-jt567j0yJlntGzKrD2_", "fonte": "Prof. Chico · Unicamp", "nota": "Frações, potências e raízes. 43 vídeos, 7 h."},
+    {"titulo": "Equações e inequações", "url": "https://www.youtube.com/playlist?list=PLQMaKOoo5QmGRPr_lUeRls2Za7key2-c1", "fonte": "Prof. Chico · Unicamp", "nota": "Fatoração, equação do 2º grau, inequações e módulo. 53 vídeos, 9 h."},
+    {"titulo": "Funções", "url": "https://www.youtube.com/playlist?list=PLQMaKOoo5QmHCKSdmJxHOUlCX6H4tmHWK", "fonte": "Prof. Chico · Unicamp", "nota": "Gráficos, transformações e composição. 47 vídeos, 6 h."},
+    {"titulo": "Funções polinomiais", "url": "https://www.youtube.com/playlist?list=PLQMaKOoo5QmF4koXxclFIYPVwOxv0GJ4l", "fonte": "Prof. Chico · Unicamp", "nota": "Função quadrática e divisão de polinômios. 23 vídeos, 3 h 30."},
+    {"titulo": "Exponenciais e logaritmos", "url": "https://www.youtube.com/playlist?list=PLQMaKOoo5QmG5AVwv2sQ4NIUnXxx0zGUG", "fonte": "Prof. Chico · Unicamp", "nota": "Começa pela função inversa. 42 vídeos, 6 h."},
+    {"titulo": "Trigonometria", "url": "https://www.youtube.com/playlist?list=PLQMaKOoo5QmGcGIETMaWDCZu9SBmx0_B9", "fonte": "Prof. Chico · Unicamp", "nota": "Círculo trigonométrico, identidades e equações. 60 vídeos, 9 h."},
+    {"titulo": "Revisão de vetores", "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/review-vectors/", "fonte": "MIT 8.01SC", "nota": "O próprio 8.01SC pede esta revisão antes da primeira semana."},
+    {"titulo": "Essence of Calculus", "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr", "fonte": "3Blue1Brown", "nota": "A intuição do cálculo em 12 vídeos, 3 h, em inglês. Complementa os exercícios, não substitui.", "opcional": true}
+   ]
+  },
   "blocos": [
-   {"titulo": "Física clássica", "passos": [
-    {"nums": ["8.01SC", "8.01"], "nota": "Mecânica clássica."},
+   {"titulo": "Física clássica e o cálculo dela", "passos": [
+    {"nums": ["18.01SC", "18.01"], "nota": "Cálculo de uma variável. Se for seu primeiro contato, termine a unidade de derivadas antes de abrir o 8.01SC."},
+    {"nums": ["8.01SC", "8.01"], "nota": "Mecânica clássica. O MIT pede o 18.01SC em paralelo."},
+    {"nums": ["18.02SC", "18.02"], "nota": "Cálculo de várias variáveis: os campos e integrais que o 8.02 usa."},
     {"nums": ["8.02"], "nota": "Eletricidade e magnetismo."},
-    {"nums": ["8.03SC", "8.03"], "nota": "Vibrações e ondas."},
-    {"nums": ["18.03SC", "18.03"], "nota": "Equações diferenciais."}
+    {"nums": ["18.03SC", "18.03"], "nota": "Equações diferenciais, a linguagem das vibrações."},
+    {"nums": ["8.03SC", "8.03"], "nota": "Vibrações e ondas."}
    ]},
    {"titulo": "Física moderna", "passos": [
     {"nums": ["8.04"], "nota": "Mecânica quântica I."},
