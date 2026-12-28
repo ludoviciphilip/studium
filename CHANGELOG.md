@@ -1,9 +1,9 @@
 # Novidades
 
-## Próxima versão
+## 0.1.8
 
-- Trilhas de Matemática e de Física ganharam uma etapa zero de pré-cálculo, com teste de nivelamento e aulas em português. Já está no site.
-- A trilha de Física agora inclui 18.01 e 18.02, na ordem em que a física precisa deles. Isso já chega ao app desktop sem atualizar.
+- Trilhas de Matemática e de Física ganharam uma etapa zero de pré-cálculo: teste de nivelamento, aulas em português do Prof. Chico (Unicamp) e, na de Física, a revisão de vetores do MIT. Os links abrem no navegador e não contam no progresso.
+- A trilha de Física agora inclui 18.01 e 18.02, na ordem em que a física precisa deles.
 
 ## 0.1.7
 
