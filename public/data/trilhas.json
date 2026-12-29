@@ -1105,7 +1105,7 @@
       "nums": [
        "6.1910"
       ],
-      "nota": "Estruturas de computação: portas lógicas, assembly, um processador RISC-V completo e caches. O coração da trilha.",
+      "nota": "Estruturas de computação: portas lógicas, assembly, um processador completo (o Beta) e caches. O coração da trilha.",
       "obra": "6.1910"
      },
      {
@@ -1608,6 +1608,441 @@
       "nota": "Ética e direito na fronteira eletrônica.",
       "opcional": true,
       "obra": "6.805"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "chips",
+  "titulo": "Chips e Semicondutores",
+  "subtitulo": "Da porta lógica à fábrica: como CPUs, memórias e GPUs funcionam e são feitas",
+  "descricao": "Duas perguntas numa trilha só: como o chip funciona e como ele é fabricado. O MIT não tem um bacharelado com esse nome, então o caminho junta física, materiais, eletrônica e arquitetura. Os cursos de fabricação do OCW são de 2003 a 2008: ensinam bem os fundamentos, mas não cobrem os chips atuais.",
+  "cor": "#4a6fa5",
+  "preparo": {
+   "titulo": "Fora do MIT: comece aqui e volte quando precisar",
+   "texto": "O primeiro item é o ponto de partida e não exige conhecimento prévio. Os outros completam o que falta no OCW; cada nota diz quando usar.",
+   "itens": [
+    {
+     "titulo": "Nand2Tetris, parte I",
+     "url": "https://www.nand2tetris.org/course",
+     "fonte": "Nisan e Schocken",
+     "nota": "Projetos 1 a 6: construa um computador num simulador, da porta lógica à CPU. Pode começar já, junto com o 18.01."
+    },
+    {
+     "titulo": "Vídeos de CPU, GPU, memória e fabricação",
+     "url": "https://branch.education/videos",
+     "fonte": "Branch Education",
+     "nota": "Animações 3D, em inglês. Boa visão geral antes da teoria.",
+     "opcional": true
+    },
+    {
+     "titulo": "Arquitetura moderna, DRAM e GPU",
+     "url": "https://onurmutlu.org/lecture-videos.html",
+     "fonte": "Onur Mutlu · ETH Zürich",
+     "nota": "Depois do 6.1910. Escolha uma edição de “Digital Design & Computer Architecture”. É a parte de DRAM e GPU que falta nos cursos abaixo."
+    },
+    {
+     "titulo": "Processos de fabricação",
+     "url": "https://nptel.ac.in/courses/103106075",
+     "fonte": "NPTEL · IIT Madras",
+     "nota": "Litografia, deposição, corrosão e CMP em aulas gratuitas. Junto com o bloco de fabricação."
+    },
+    {
+     "titulo": "Tiny Tapeout",
+     "url": "https://tinytapeout.com/",
+     "fonte": "Projeto prático",
+     "nota": "Para o fim da trilha: desenhe um circuito pequeno e mande fabricar. É pago.",
+     "opcional": true
+    }
+   ]
+  },
+  "blocos": [
+   {
+    "titulo": "Base",
+    "passos": [
+     {
+      "nums": [
+       "18.01SC",
+       "18.01"
+      ],
+      "nota": "Cálculo de uma variável. Se a base estiver enferrujada, faça antes a etapa zero da trilha de Matemática.",
+      "obra": "18.01"
+     },
+     {
+      "nums": [
+       "18.02SC",
+       "18.02"
+      ],
+      "nota": "Cálculo de várias variáveis, usado no eletromagnetismo.",
+      "obra": "18.02"
+     },
+     {
+      "nums": [
+       "8.02"
+      ],
+      "nota": "Eletricidade e magnetismo: campos, potencial e corrente.",
+      "obra": "8.02"
+     },
+     {
+      "nums": [
+       "18.03SC",
+       "18.03"
+      ],
+      "nota": "Equações diferenciais: circuitos e difusão de dopantes.",
+      "obra": "18.03"
+     },
+     {
+      "nums": [
+       "3.091SC",
+       "3.091"
+      ],
+      "nota": "Química do estado sólido: ligações, cristais, bandas e semicondutores. Pode ser feito cedo.",
+      "obra": "3.091"
+     }
+    ]
+   },
+   {
+    "titulo": "Como o computador funciona",
+    "passos": [
+     {
+      "nums": [
+       "6.1910"
+      ],
+      "nota": "Do transistor como chave ao processador completo, com caches e memória. É o passo natural depois do Nand2Tetris.",
+      "obra": "6.1910"
+     },
+     {
+      "nums": [
+       "6.2000"
+      ],
+      "nota": "Circuitos e eletrônica, com vídeos das aulas.",
+      "obra": "6.2000"
+     },
+     {
+      "nums": [
+       "6.2050"
+      ],
+      "nota": "Laboratório de sistemas digitais: projetos em FPGA.",
+      "opcional": true,
+      "obra": "6.2050"
+     },
+     {
+      "nums": [
+       "6.823"
+      ],
+      "nota": "Arquitetura avançada: pipeline, execução fora de ordem e hierarquia de memória. Nível de pós.",
+      "obra": "6.823"
+     }
+    ]
+   },
+   {
+    "titulo": "Como o transistor funciona",
+    "passos": [
+     {
+      "nums": [
+       "6.012"
+      ],
+      "nota": "O curso central: junção pn, MOSFET e os circuitos feitos com eles.",
+      "obra": "6.012"
+     },
+     {
+      "nums": [
+       "8.04"
+      ],
+      "nota": "Física quântica: a origem das bandas de energia.",
+      "obra": "8.04"
+     },
+     {
+      "nums": [
+       "3.024"
+      ],
+      "nota": "Propriedades eletrônicas dos materiais: das bandas aos dispositivos.",
+      "opcional": true,
+      "obra": "3.024"
+     },
+     {
+      "nums": [
+       "6.701"
+      ],
+      "nota": "Nanoeletrônica: o que muda quando o transistor fica minúsculo.",
+      "opcional": true,
+      "obra": "6.701"
+     },
+     {
+      "nums": [
+       "6.720J"
+      ],
+      "nota": "Dispositivos microeletrônicos em profundidade. Nível de pós.",
+      "opcional": true,
+      "obra": "6.720"
+     }
+    ]
+   },
+   {
+    "titulo": "Como o chip é fabricado",
+    "passos": [
+     {
+      "nums": [
+       "6.152J"
+      ],
+      "nota": "Tecnologia de micro e nanofabricação: a sequência de processos que forma um chip.",
+      "obra": "6.152"
+     },
+     {
+      "nums": [
+       "6.774"
+      ],
+      "nota": "A física da fabricação: oxidação, difusão, implantação iônica e corrosão. As aulas são em áudio. Nível de pós.",
+      "obra": "6.774"
+     },
+     {
+      "nums": [
+       "6.780"
+      ],
+      "nota": "Manufatura de semicondutores e controle estatístico da fábrica. Nível de pós.",
+      "opcional": true,
+      "obra": "6.780"
+     },
+     {
+      "nums": [
+       "2.830J"
+      ],
+      "nota": "Controle de processos de manufatura, com vídeos. Nível de pós.",
+      "opcional": true,
+      "obra": "2.830"
+     }
+    ]
+   },
+   {
+    "titulo": "Projeto de chips e desempenho",
+    "passos": [
+     {
+      "nums": [
+       "6.374"
+      ],
+      "nota": "Circuitos integrados digitais (VLSI). Quase só exercícios e provas.",
+      "opcional": true,
+      "obra": "6.374"
+     },
+     {
+      "nums": [
+       "6.884"
+      ],
+      "nota": "Sistemas digitais complexos. Nível de pós.",
+      "opcional": true,
+      "obra": "6.884"
+     },
+     {
+      "nums": [
+       "6.1060"
+      ],
+      "nota": "Engenharia de desempenho: como o software aproveita caches e paralelismo.",
+      "opcional": true,
+      "obra": "6.1060"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "robotica",
+  "titulo": "Robótica",
+  "subtitulo": "Mecânica, controle, percepção e autonomia",
+  "descricao": "O MIT espalha a robótica entre engenharia mecânica, computação e aeronáutica; esta trilha junta os pedaços. O 6.4210 (Robotic Manipulation) está sem aulas no OCW, por isso entra pelo site oficial do curso, na primeira seção.",
+  "cor": "#c07a2c",
+  "preparo": {
+   "titulo": "Fora do MIT: o livro central e as notas atuais",
+   "texto": "O Modern Robotics é o fio condutor da trilha. Cada nota diz quando usar; para começar hoje, vá direto ao bloco “Mão na massa”.",
+   "itens": [
+    {
+     "titulo": "Modern Robotics",
+     "url": "https://hades.mech.northwestern.edu/index.php/Modern_Robotics",
+     "fonte": "Lynch e Park · Northwestern",
+     "nota": "Livro e videoaulas gratuitos: movimento, cinemática, dinâmica, planejamento e controle. Depois do bloco Base."
+    },
+    {
+     "titulo": "Robotic Manipulation (6.4210)",
+     "url": "https://manipulation.mit.edu/",
+     "fonte": "Russ Tedrake · MIT",
+     "nota": "Notas interativas do curso atual: percepção, planejamento e controle. Depois do Modern Robotics."
+    },
+    {
+     "titulo": "Underactuated Robotics (6.832)",
+     "url": "https://underactuated.mit.edu/",
+     "fonte": "Russ Tedrake · MIT",
+     "nota": "Notas mais novas para acompanhar os vídeos de 2009 do último bloco.",
+     "opcional": true
+    }
+   ]
+  },
+  "blocos": [
+   {
+    "titulo": "Mão na massa",
+    "passos": [
+     {
+      "nums": [
+       "RES.3-002"
+      ],
+      "nota": "Arduino: eletrônica e protótipos, com vídeos. Pode começar já, sem esperar a teoria.",
+      "obra": "RES.3-002"
+     },
+     {
+      "nums": [
+       "6.100A"
+      ],
+      "nota": "Programação em Python, usada nos cursos de robótica mais recentes.",
+      "obra": "6.100A"
+     },
+     {
+      "nums": [
+       "6.0101"
+      ],
+      "nota": "Robôs, circuitos e programação num curso só.",
+      "obra": "6.0101"
+     }
+    ]
+   },
+   {
+    "titulo": "Base",
+    "passos": [
+     {
+      "nums": [
+       "18.01SC",
+       "18.01"
+      ],
+      "nota": "Cálculo de uma variável. Se a base estiver enferrujada, faça antes a etapa zero da trilha de Matemática.",
+      "obra": "18.01"
+     },
+     {
+      "nums": [
+       "8.01SC",
+       "8.01"
+      ],
+      "nota": "Mecânica clássica: forças, torque e rotação.",
+      "obra": "8.01"
+     },
+     {
+      "nums": [
+       "18.06SC",
+       "18.06"
+      ],
+      "nota": "Álgebra linear: posições e rotações de um robô são descritas por matrizes.",
+      "obra": "18.06"
+     },
+     {
+      "nums": [
+       "18.02SC",
+       "18.02"
+      ],
+      "nota": "Cálculo de várias variáveis.",
+      "obra": "18.02"
+     },
+     {
+      "nums": [
+       "18.03SC",
+       "18.03"
+      ],
+      "nota": "Equações diferenciais: como o robô se move no tempo.",
+      "obra": "18.03"
+     },
+     {
+      "nums": [
+       "6.3700",
+       "18.05"
+      ],
+      "nota": "Probabilidade: sensores erram, e o robô precisa lidar com isso.",
+      "obra": "6.3700"
+     }
+    ]
+   },
+   {
+    "titulo": "Mecânica e controle",
+    "passos": [
+     {
+      "nums": [
+       "2.003SC",
+       "2.003"
+      ],
+      "nota": "Dinâmica de engenharia, com vídeos.",
+      "obra": "2.003"
+     },
+     {
+      "nums": [
+       "2.004"
+      ],
+      "nota": "Modelagem e controle por realimentação.",
+      "obra": "2.004"
+     },
+     {
+      "nums": [
+       "2.12"
+      ],
+      "nota": "Introdução à robótica. Material curto, bom par para o Modern Robotics.",
+      "obra": "2.12"
+     },
+     {
+      "nums": [
+       "RES.6-010"
+      ],
+      "nota": "Sistemas com realimentação eletrônica, pelo lado dos circuitos.",
+      "opcional": true,
+      "obra": "RES.6-010"
+     },
+     {
+      "nums": [
+       "2.017J"
+      ],
+      "nota": "Projeto de sistemas robóticos eletromecânicos.",
+      "opcional": true,
+      "obra": "2.017"
+     }
+    ]
+   },
+   {
+    "titulo": "Percepção e autonomia",
+    "passos": [
+     {
+      "nums": [
+       "6.801"
+      ],
+      "nota": "Visão computacional a partir da física da imagem, com vídeos.",
+      "obra": "6.801"
+     },
+     {
+      "nums": [
+       "16.410"
+      ],
+      "nota": "Autonomia e tomada de decisão.",
+      "obra": "16.410"
+     },
+     {
+      "nums": [
+       "16.485"
+      ],
+      "nota": "Navegação visual de veículos autônomos. Nível de pós.",
+      "opcional": true,
+      "obra": "16.485"
+     },
+     {
+      "nums": [
+       "16.412J"
+      ],
+      "nota": "Robótica cognitiva. Nível de pós.",
+      "opcional": true,
+      "obra": "16.412"
+     }
+    ]
+   },
+   {
+    "titulo": "Avançado",
+    "passos": [
+     {
+      "nums": [
+       "6.832"
+      ],
+      "nota": "Robótica subatuada: máquinas que andam, correm e voam. Nível de pós, com vídeos.",
+      "obra": "6.832"
      }
     ]
    }
