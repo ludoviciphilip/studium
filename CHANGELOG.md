@@ -1,6 +1,6 @@
 # Novidades
 
-## Próxima versão
+## 0.1.9
 
 - Botão "Legendas em português" embaixo de cada vídeo: liga a tradução automática das legendas do YouTube e fica ligado nas próximas aulas.
 - Nas trilhas, as aulas que já têm áudio em português no YouTube ganham um aviso que explica como trocar a faixa.
