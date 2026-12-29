@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useLiveQuery } from "dexie-react-hooks";
-import { tempo, useCurso, type Indice } from "../dados/catalogo";
+import { definirLegendaPt, legendaPtLigada, tempo, useCurso, useDublados, type Indice } from "../dados/catalogo";
 import { alternarFavorito, db, marcarFeito, salvarNota, salvarPosicao, somarTempo, tocarCurso, type Trecho } from "../dados/db";
 import { useFavoritosEdicao, useProgressoEdicao } from "../dados/hooks";
 import { YouTube, type ControleVideo } from "../componentes/YouTube";
@@ -31,6 +31,10 @@ function AulaInner({ ind }: { ind: Indice }) {
   const [aba, setAba] = useState<"notas" | "trechos" | "lista">("notas");
   const [novoTrecho, setNovoTrecho] = useState<{ t: number | null; texto: string; cor: string } | null>(null);
   const acumulado = useRef(0);
+  const { dado: dublados } = useDublados();
+  const [legendaPt, setLegendaPt] = useState(legendaPtLigada());
+  const [ajudaAudio, setAjudaAudio] = useState(false);
+  const [ytUrl, setYtUrl] = useState("");
 
   // localizar o item e vizinhos (dentro da mesma seção)
   let atual: Item | undefined;
@@ -64,6 +68,8 @@ function AulaInner({ ind }: { ind: Indice }) {
   useEffect(() => () => {
     if (acumulado.current > 0) { somarTempo(slug, acumulado.current); acumulado.current = 0; }
   }, [slug, item]);
+
+  useEffect(() => setAjudaAudio(false), [slug, item]);
 
   // atalhos
   useEffect(() => {
@@ -127,6 +133,7 @@ function AulaInner({ ind }: { ind: Indice }) {
             ref={video}
             id={atual.yt}
             inicio={!feito && p?.pos && p.dur && p.pos < p.dur - 30 ? p.pos : 0}
+            legendaPt={legendaPt}
             aoTique={aoTique}
             aoTerminar={() => marcarFeito(slug, item, true)}
           />
@@ -136,6 +143,21 @@ function AulaInner({ ind }: { ind: Indice }) {
             <p>Este item é um {atual.tipo === "pdf" ? "PDF" : "arquivo"} do OCW.</p>
             <a className="botao primario" href={atual.u} target="_blank" rel="noreferrer"><Icone nome="externo" /> Abrir material</a>
             <p className="mudo pequeno">Leia, volte aqui e anote o que entendeu. O tempo nesta página conta como estudo.</p>
+          </div>
+        )}
+        {atual.yt && (
+          <div className="idioma">
+            <button className={"chip" + (legendaPt ? " ativo" : "")} aria-pressed={legendaPt} onClick={() => { definirLegendaPt(!legendaPt); setLegendaPt(!legendaPt); }}>
+              Legendas em português{legendaPt ? " ✓" : ""}
+            </button>
+            {dublados?.has(atual.yt) && (
+              <button className="chip" aria-expanded={ajudaAudio} onClick={() => { setYtUrl(`https://www.youtube.com/watch?v=${atual!.yt}&t=${Math.floor(video.current?.tempo() ?? 0)}s`); setAjudaAudio(!ajudaAudio); }}>
+                Tem áudio em português
+              </button>
+            )}
+            {ajudaAudio && dublados?.has(atual.yt) && (
+              <p className="mudo pequeno">Para ouvir: na engrenagem do vídeo, escolha <b>Faixa de áudio</b> e depois <b>Português</b>. Em geral é dublagem automática do YouTube, e a qualidade varia; se ficar confusa, use o áudio original com legendas. <a href={ytUrl} target="_blank" rel="noreferrer">Abrir no YouTube</a></p>
+            )}
           </div>
         )}
         <h1 className="aula-titulo">{rotuloCurto(atual)}</h1>

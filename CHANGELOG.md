@@ -1,5 +1,10 @@
 # Novidades
 
+## Próxima versão
+
+- Botão "Legendas em português" embaixo de cada vídeo: liga a tradução automática das legendas do YouTube e fica ligado nas próximas aulas.
+- Nas trilhas, as aulas que já têm áudio em português no YouTube ganham um aviso que explica como trocar a faixa.
+
 ## 0.1.8
 
 - Trilhas de Matemática e de Física ganharam uma etapa zero de pré-cálculo: teste de nivelamento, aulas em português do Prof. Chico (Unicamp) e, na de Física, a revisão de vetores do MIT. Os links abrem no navegador e não contam no progresso.

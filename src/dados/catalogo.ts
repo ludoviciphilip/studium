@@ -98,6 +98,19 @@ export function carregarTrilhas(): Promise<Trilha[]> {
   return trilhasP;
 }
 
+// Vídeos com áudio em português no YouTube (pipeline/dublados.py). Opcional: sem o arquivo, ninguém ganha selo.
+let dubladosP: Promise<Set<string>> | null = null;
+export function carregarDublados(): Promise<Set<string>> {
+  dubladosP ??= buscarDados("data/dublados.json")
+    .then((r) => (r.ok ? r.json() : { pt: [] }))
+    .then((d: { pt: string[] }) => new Set(d.pt))
+    .catch(() => new Set<string>());
+  return dubladosP;
+}
+
+export const legendaPtLigada = () => localStorage.getItem("legendaPt") === "1";
+export const definirLegendaPt = (v: boolean) => localStorage.setItem("legendaPt", v ? "1" : "0");
+
 function usePromessa<T>(f: (() => Promise<T>) | null, deps: unknown[]): { dado?: T; erro?: string } {
   const [st, setSt] = useState<{ dado?: T; erro?: string }>({});
   useEffect(() => {
@@ -118,6 +131,7 @@ function usePromessa<T>(f: (() => Promise<T>) | null, deps: unknown[]): { dado?:
 
 export const useCatalogo = () => usePromessa(carregarCatalogo, []);
 export const useCurso = (slug?: string) => usePromessa(slug ? () => carregarCurso(slug) : null, [slug]);
+export const useDublados = () => usePromessa(carregarDublados, []);
 export const useTrilhas = () => usePromessa(carregarTrilhas, []);
 
 // ---- busca --------------------------------------------------------------

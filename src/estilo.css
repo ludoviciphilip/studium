@@ -277,6 +277,10 @@ a.cartao:hover { transform: translateY(-2px); }
 .video { aspect-ratio: 16 / 9; background: #000; border-radius: 14px; overflow: hidden; box-shadow: var(--sombra-livro); }
 .video iframe { width: 100%; height: 100%; border: 0; display: block; }
 .material { aspect-ratio: 16 / 7; border: 2px dashed var(--linha); border-radius: 14px; display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; padding: 20px; color: var(--tinta-2); }
+.idioma { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; color: var(--tinta); }
+.idioma .chip { font: inherit; font-size: .86rem; color: inherit; }
+.idioma .chip.ativo { color: var(--papel); }
+.idioma p { flex-basis: 100%; margin: 0; max-width: 70ch; }
 .aula-titulo { margin-top: 18px; font-size: clamp(1.3rem, 2.4vw, 1.8rem); }
 .anexos { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .9rem; }
 .anexo { display: inline-flex; gap: 6px; align-items: center; border: 1px solid var(--linha); background: var(--cartao); padding: 5px 10px; border-radius: 9px; }

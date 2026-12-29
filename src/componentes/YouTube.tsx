@@ -47,15 +47,19 @@ export interface ControleVideo {
 interface Props {
   id: string;
   inicio?: number;
+  /** pede ao YouTube a legenda traduzida para português (parâmetros oficiais do player) */
+  legendaPt?: boolean;
   /** chamado ~1x/s enquanto toca: (posição, duração) */
   aoTique?: (pos: number, dur: number) => void;
   aoTerminar?: () => void;
 }
 
-export const YouTube = forwardRef<ControleVideo, Props>(function YouTube({ id, inicio = 0, aoTique, aoTerminar }, ref) {
+export const YouTube = forwardRef<ControleVideo, Props>(function YouTube({ id, inicio = 0, legendaPt = false, aoTique, aoTerminar }, ref) {
   const caixa = useRef<HTMLDivElement>(null);
   const player = useRef<YTPlayer | null>(null);
   const cb = useRef({ aoTique, aoTerminar });
+  // onde o vídeo estava quando o player foi recriado para ligar/desligar a legenda
+  const retomar = useRef<{ id: string; t: number; tocando: boolean } | null>(null);
   cb.current = { aoTique, aoTerminar };
 
   useImperativeHandle(ref, () => ({
@@ -85,10 +89,12 @@ export const YouTube = forwardRef<ControleVideo, Props>(function YouTube({ id, i
     caixa.current?.appendChild(alvo);
     carregarApi().then(() => {
       if (!vivo || !window.YT) return;
+      const r = retomar.current?.id === id ? retomar.current : null;
+      const legenda = legendaPt ? { hl: "pt", cc_lang_pref: "pt", cc_load_policy: 1 } : {};
       player.current = new window.YT.Player(alvo, {
         videoId: id,
         host: "https://www.youtube-nocookie.com",
-        playerVars: { rel: 0, modestbranding: 1, start: Math.floor(inicio), playsinline: 1, origin: location.origin },
+        playerVars: { rel: 0, modestbranding: 1, start: Math.floor(r?.t || inicio), autoplay: r?.tocando ? 1 : 0, playsinline: 1, origin: location.origin, ...legenda },
         events: {
           onStateChange: (ev: { data: number }) => {
             if (ev.data === 0) cb.current.aoTerminar?.();
@@ -104,6 +110,8 @@ export const YouTube = forwardRef<ControleVideo, Props>(function YouTube({ id, i
       vivo = false;
       clearInterval(timer);
       try {
+        const p = player.current;
+        if (p?.getCurrentTime) retomar.current = { id, t: p.getCurrentTime(), tocando: p.getPlayerState() === 1 };
         player.current?.destroy();
       } catch {
         /* já foi */
@@ -113,7 +121,7 @@ export const YouTube = forwardRef<ControleVideo, Props>(function YouTube({ id, i
     };
     // o início só importa na criação
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id]);
+  }, [id, legendaPt]);
 
   return <div className="video" ref={caixa} />;
 });
